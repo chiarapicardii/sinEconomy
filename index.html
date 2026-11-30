@@ -1111,7 +1111,7 @@
         <li><strong>SINEconomy_merged.</strong> Integrated SIN and Economy/Status Dataset
           <ul>
             <li><strong>Content:</strong> Merged through geographical denomination matching and filtered according to SINs legislative reference date; this dataset combines financial allocation, actual payments, starting dates and tags each project with a classification attribute INSIDE_SIN or OUTSIDE_SIN.</li>
-            <li><strong>License:</strong> CC-BY 4.0.</li>
+            <li><strong>License:</strong> CC-BY 4.0 for the database, and MIT for the python code and Knime workflow.</li>
           </ul>
         </li>
       </ul>
@@ -1619,7 +1619,7 @@ TRUE => FALSE</code></pre>
           </div>
           <div class="chart-svg-wrap" id="chart-inside-donut"></div>
           <div class="chart-caption">
-            Furthermore, correlating project counts to the SIN surface reveals a paradox: the distribution does not mirror the site extension chart. While Sardegna is without doubt the largest contaminated surface in Italy, project allocations are concentrated in Puglia and Campania, mirroring more the general project distribution chart. This suggest that physical extension is not one of the main criteria followed when considering priority in environmental remediation policies.
+            Furthermore, correlating project counts to the SIN surface reveals a paradox: the distribution does not mirror the site extension chart. While Sardegna is without doubt the largest contaminated surface in Italy, project allocations are concentrated in Puglia and Lazio, mirroring more the general project distribution chart. This suggest that physical extension is not one of the main criteria followed when considering priority in environmental remediation policies.
           </div>
         </div>
       </div>
@@ -1634,7 +1634,7 @@ TRUE => FALSE</code></pre>
 
         <ol>
           <li>
-            <strong>The allocation paradox.</strong> When analyzing actual funding amounts, the capital dedicated to SIN projects (111) is comparable to that of the remaining 1133 non-SIN ones, as each group accounts for approximately 1.17 and 1.47 Billion in total allocated funds. This shows the disproportion between the two categories was only apparent, national priority project are not neglected in budget allocations, on the contrary, they receive significantly larger average budget.
+            <strong>The allocation paradox.</strong> When analyzing actual funding amounts, the capital dedicated to SIN projects (111) is comparable to that of the remaining 1133 non-SIN ones, accounting for approximately 1.17 and 1.47 Billion respectively, in total allocated funds. This shows the disproportion between the two categories was only apparent, national priority project are not neglected in budget allocations, on the contrary, they receive significantly larger average budget.
           </li>
           <li>
             <strong>Low spending execution.</strong> Observing the spending percentage, reveals a more interesting pattern. Based on the last updates of the dataset, tracking actual expenses provides a solid anchor to monitor the progression of the work. Here it becomes evident that most of the allocated money for SIN projects is not being spent, indicating these projects remain trapped in execution loop and are administratively stalled.
@@ -1918,7 +1918,7 @@ function observeScroll(el, callback) {
     { region: 'LAZIO', value: 87049754.56, color: '#689f9e' },
     { region: 'ABRUZZO', value: 73871826.33, color: '#d98b6a' },
     { region: 'PIEMONTE', value: 63023068.41, color: '#8892a0' },
-    { region: 'Altre Regioni', value: 164759398.02, color: '#c7bca5' }
+    { region: 'Other regions', value: 164759398.02, color: '#c7bca5' }
   ];
 
   const width = 760, height = 460;
@@ -2189,7 +2189,7 @@ function observeScroll(el, callback) {
   });
 })();
 
-/* ============ 5. INSIDE_SIN PROJECTS BY REGION (DONUT 122) ============ */
+/* ============ 5. INSIDE_SIN PROJECTS BY REGION (DONUT 111) ============ */
 (function() {
   const container = document.getElementById('chart-inside-donut');
   if (!container) return;
@@ -2197,8 +2197,8 @@ function observeScroll(el, callback) {
 
   const data = [
     { region: 'PUGLIA', value: 28, color: '#4c7a50' },
-    { region: 'CAMPANIA', value: 11, color: '#3b5998' },
     { region: 'LAZIO', value: 21, color: '#7a96d1' },
+    { region: 'CAMPANIA', value: 11, color: '#3b5998' },
     { region: 'VENETO', value: 14, color: '#e5b36b' },
     { region: 'TOSCANA', value: 9, color: '#e06f53' },
     { region: 'SICILIA', value: 8, color: '#689f9e' },
