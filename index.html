@@ -995,11 +995,11 @@
     <div class="rqs">
       <a href="#rq1-section" class="rq-card">
         <div class="rq-num">RQ1 / Allocation <span class="rq-jump">→ Go to chart</span></div>
-        <div class="rq-text">1. RQ1, Allocation. Where are most of the funds directed? Are they more focused on the local projects or does the national interest result in larger budgets?</div>
+        <div class="rq-text">RQ1, Allocation. Where are most of the funds directed? Are they more focused on the local projects or does the national interest result in larger budgets?</div>
       </a>
       <a href="#rq2-section" class="rq-card">
         <div class="rq-num">RQ2 / Execution <span class="rq-jump">→ Go to chart</span></div>
-        <div class="rq-text">2. RQ2, Administrative efficiency. How are financial resources handled? Are the projects actually executed?</div>
+        <div class="rq-text">RQ2, Administrative efficiency. How are financial resources handled? Are the projects actually executed?</div>
       </a>
     </div>
 
@@ -1127,8 +1127,8 @@
         </li>
         <li><strong>SIN_by_region</strong>
           <ul>
-            <li><strong>Content:</strong> An aggregated set, based on regions (both INSIDE and OUTSIDE sin) collecting project counts, allocated funds and mean spending percentages.</li>
-            <li><strong>License:</strong> CC-BY 4.0</li>
+            <li><strong>Content:</strong> An aggregated dataset, based on regions (both INSIDE and OUTSIDE sin) collecting project counts, allocated funds and mean spending percentages.</li>
+            <li><strong>License:</strong> CC-BY 4.0.</li>
           </ul>
         </li>
       </ul>
@@ -1169,7 +1169,7 @@
             <li><strong>Accuracy:</strong>
               <ul>
                 <li>Every region, province, municipality, coder, theme, is mapped with the ISTAT corresponding code (assuring unique and universal identifiers)</li>
-                <li>The amount of data offered required a level of aggregation to geographically match the SIN set, to calculate the difference between allocated funds and actual expenses. This is however a necessity for this specific analysis and should not be implied as a general evaluation on the set's the accuracy level.</li>
+                <li>The amount of data offered required a level of aggregation to geographically match the SIN set, to calculate the difference between allocated funds and actual expenses. This is however a necessity for this specific analysis and should not be implied as a general evaluation on the dataset's the accuracy level.</li>
               </ul>
             </li>
           </ul>
@@ -1188,7 +1188,7 @@
       </ol>
 
       <h3>MASE SIN CATALOGUE</h3>
-      <p class="dq-note"><em>Methodological note: the source SIN registry was distributed a web page, therefore to make the data computable, a structured csv file was manually curated. While the metadata is efficient, the unavailability of a machine-readable and downloadable CSV file is a limit in the data accessibility and open reusability.</em></p>
+      <p class="dq-note"><em>Methodological note: the source SIN registry was distributed as web page, therefore to make the data computable, a structured csv file was manually curated. While the metadata is efficient, the unavailability of a machine-readable and downloadable CSV file is a limit in the data accessibility and open reusability.</em></p>
       <ol class="dq-dims">
         <li><strong>Content quality</strong>
           <ul>
@@ -1216,12 +1216,12 @@
         </li>
         <li><strong>Timeliness.</strong>
           <ul>
-            <li>While is not stated the last update, this type of catalogue needs to be modified only with new legislations or ministerial decrees, so it can be concluded it is up to date.</li>
+            <li>While the last update is not stated, this type of catalogue needs to be modified only with new legislations or ministerial decrees, so it can be concluded it is up to date.</li>
           </ul>
         </li>
         <li><strong>Consistency</strong>
           <ul>
-            <li>No id is associated with the sites, but their denomination are specific and unique for the areas they represent.</li>
+            <li>No id is associated with the sites, but their denominations are specific and unique for the areas they represent.</li>
           </ul>
         </li>
       </ol>
@@ -1241,7 +1241,7 @@
     <div class="doc-text">
       <ul class="principle-list">
         <li>GDPR Regulation (EU) 2016/679; for privacy issues and personal data protection.</li>
-        <li>Directive (EU) 2019/1024; regulating open data and reuse in the public section information.</li>
+        <li>Directive (EU) 2019/1024; regulating open data and reuse in the public sector information.</li>
         <li>DIRECTIVE (EU) 2019/790; on copyright and related rights in the digital space.</li>
       </ul>
 
@@ -1259,7 +1259,7 @@
       <p>Both source datasets are published under standard, unrestrictive open licenses:</p>
       <ul class="chip-list">
         <li>Open Coesione Dataset: CC-BY 4.0</li>
-        <li>MASE (Ministry of Environment and energetic security): CC-BY 4.0</li>
+        <li>MASE (Ministry of Environment and Energy Security): CC-BY 4.0</li>
       </ul>
       <p>
         Therefore, the derived joined datasets are released under CC-BY 4.0, permitting free reproduction, adaptation and commercial or non-commercial re-use with the mandatory source attribution. This applies both to the final product and to the pipeline (python code and knime workflow).
@@ -1420,7 +1420,7 @@ TRUE => FALSE</code></pre>
 
       <p>The whole pipeline is uploaded on github <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/SinProject.knwf">here.</a></p>
 
-      <h3 id="rdf-serialization">7.2. RDF SERIALIZATION</h3>
+      <h3 id="rdf-serialization">RDF SERIALIZATION</h3>
       <p>
         To ensure semantic interoperability, the integrated dataset and its catalog metadata were serialized in two Turtle (<a href="https://github.com/chiarapicardii/sinEconomy/blob/main/serialization/METADATA_SINEconomy_serialized.ttl">metadata</a>, <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/serialization/SINEconomy_data.ttl">dataset</a>) files with a python script (<a href="https://github.com/chiarapicardii/sinEconomy/blob/main/serialization/METADATA_rdfConversion.py">metadata script</a>, <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/serialization/DATASET_RDFConversion.py">dataset conversion script</a>).
         
@@ -1545,19 +1545,7 @@ TRUE => FALSE</code></pre>
     <div class="doc-text">
       <h3>Exploration of data: general results and public financial support</h3>
 
-      <!-- CHART 1: Total public funds divided by region -->
-      <div class="chart-block" id="viz-container-2">
-        <div class="chart-header">
-          <div class="chart-title">Total public funds divided by region</div>
-          <div class="chart-subtitle">Distribution of total public investments in environmental remediation (1999–2025)</div>
-        </div>
-        <div class="chart-svg-wrap" id="chart-funds-pie"></div>
-        <div class="chart-caption">
-          This preliminary overview shows a heavy concentration of environmental remediation projects in Southern Italy, specifically Campania and Puglia hold the highest number of projects and followed by Calabria, Sicilia and Lazio. However, a larger number of projects does not correspond proportionately to a larger amount of funds. For instance, Lazio and Calabria received comparable funding to most other regions despite requiring a significantly higher number of individual projects.
-        </div>
-      </div>
-
-      <!-- CHART 2: Number of project per region -->
+      <!-- CHART 1: Number of project per region -->
       <div class="chart-block" id="viz-container-1">
         <div class="chart-header">
           <div class="chart-title">Number of project per region</div>
@@ -1565,13 +1553,29 @@ TRUE => FALSE</code></pre>
         </div>
         <div class="chart-svg-wrap" id="chart-projects-pie"></div>
         <div class="chart-caption">
+          This preliminary overview shows a heavy concentration of environmental remediation projects in Southern Italy, specifically Campania and Puglia hold the highest number of projects and followed by Calabria, Sicilia and Lazio. However, a larger number of projects does not correspond proportionately to a larger amount of funds. For instance, Lazio and Calabria received comparable funding to most other regions despite requiring a significantly higher number of individual projects.
+        </div>
+      </div>
+
+      <!-- CHART 2: Total public funds divided by region -->
+      <div class="chart-block" id="viz-container-2">
+        <div class="chart-header">
+          <div class="chart-title">Total public funds divided by region</div>
+          <div class="chart-subtitle">Distribution of total public investments in environmental remediation (1999–2025)</div>
+        </div>
+        <div class="chart-svg-wrap" id="chart-funds-pie"></div>
+        <div class="chart-caption">
+          This second chart, while mostly mirroring the previous one, starts to show that the number of projects is not directly correlated to funds allocated. Puglia and Campania remain the biggest regions and Veneto and Toscana (not Calabria and Sicila as one could expect). 
+        </div>
+      </div>
+
+      <div class="chart-caption">
           Main observations that can be gathered:
           <ul>
             <li><strong>Project distribution imbalance.</strong> The majority of the projects are directed to a small percentage of regions.</li>
             <li><strong>Funding concentration.</strong> Financial allocations are split in half: more than half of the total funds are directed to just two regions (Campania and Puglia) while the remaining is distributed among all the others.</li>
           </ul>
         </div>
-      </div>
 
       <h3>EXPLORATION of SIN dataset.</h3>
       <h4>Surface extension (land and sea)</h4>
@@ -1584,7 +1588,7 @@ TRUE => FALSE</code></pre>
         </div>
         <div class="chart-svg-wrap" id="chart-surface-donut"></div>
         <div class="chart-caption">
-          Exploring the SIN registry allows to evaluate weather site extension corresponds to higher public funding allocations. Measuring surface area in hectares (of land and sea) reveals that more than half of the total national SIN surface is located in Sardegna.
+          Exploring the SIN registry allows to evaluate whether site extension corresponds to higher public funding allocations. Measuring surface area in hectares (of land and sea) reveals that more than half of the total national SIN surface is located in Sardegna.
           <br><br>
           The geographical distribution of contaminated areas is heavily skewed towards few specific regions.
         </div>
@@ -1615,7 +1619,7 @@ TRUE => FALSE</code></pre>
         <!-- CHART 5: INSIDE_SIN Projects per Region (Donut) -->
         <div class="chart-block" id="viz-container-4">
           <div class="chart-header">
-            <div class="chart-title"><code>INSIDE_SIN</code>project divided by region</div>
+            <div class="chart-title"><code>INSIDE_SIN</code> projects divided by region</div>
           </div>
           <div class="chart-svg-wrap" id="chart-inside-donut"></div>
           <div class="chart-caption">
@@ -1669,14 +1673,14 @@ TRUE => FALSE</code></pre>
           </div>
           <div class="chart-svg-wrap" id="chart-spending-hbars"></div>
           <div class="chart-caption">
-            This pattern becomes even clearer if looked at regional level. The bar chart illustrating the mean percentage of actually spent funds (for INSIDE and OUTSIDE SIN) demonstrates that, on average, money is not spent at equal rate for national and local projects. The disparity is particularly significant for Puglia, Campania, Lazio and Veneto, which were also the regions with the highest number of project both in the general distribution and in the SIN one.
+            This pattern becomes even clearer if looked at regional level. The bar chart illustrating the mean percentage of actually spent funds (for INSIDE and OUTSIDE SIN) demonstrates that, on average, money is not spent at equal rate for national and local projects. The disparity is particularly significant for Campania, Toscana, Veneto and Umbria, which were also among the regions with the highest number of project both in the general distribution and in the SIN one.
         </div>
         </div>
 
         
                     <p class="footnote">Two clarifications: (1) <em> Friuli-Venezia Giulia </em> has only four projects in total, so it is not representative of the region, it can just offer an element to the bigger picture, because the <code>inside_sin</code> still have a smaller percentage of expenses made. (2) <em>Abruzzo</em>: this region has one project <code>inside_sin</code>and has zero payment made. As stated before, it is not to be intended to evaluate the specific region's efficiency but a diffused approach to the SINs.</p>
         <p>
-          This results show clearly an administrative fallacy in the management of public fundings for remediation areas. Large funds are available and are officially allocated to most dangerous contaminated areas but it's not being spent, leaving most project stuck in the initial phases.
+          These results clearly show an administrative flaw in the management of public fundings for remediation areas. Large funds are available and are officially allocated to most dangerous contaminated areas but it's not being spent, leaving most project stuck in the initial phases.
         </p>
 
         <p>
@@ -1715,7 +1719,7 @@ TRUE => FALSE</code></pre>
       <ol class="bib-list">
         <li>Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 on the protection of natural persons with regard to the processing of personal data and on the free movement of such data, and repealing Directive 95/46/EC (General Data Protection Regulation) — Celex: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng" target="_blank" rel="noopener">32016R0679</a>.</li>
         <li>Regulation (EU) 2018/1807 of the European Parliament and of the Council of 14 November 2018 on a framework for the free flow of non-personal data in the European Union — Celex: <a href="https://eur-lex.europa.eu/EN/legal-content/summary/free-flow-of-non-personal-data-in-the-european-union.html" target="_blank" rel="noopener">32018R1807</a>.</li>
-        <li>Directive (EU) 2019/1024 of the European Parliament and of the Council of 20 June 2019 on open data and the re-use of public sector information — Celex: <a href="https://eur-lex.europa.eu/eli/dir/2019/790/oj/eng" target="_blank" rel="noopener">32019L0790</a> (in particular Article 13-14.).</li> 
+        <li>Directive (EU) 2019/1024 of the European Parliament and of the Council of 20 June 2019 on open data and the re-use of public sector information — Celex: <a href="https://eur-lex.europa.eu/eli/dir/2019/1024/oj/eng" target="_blank" rel="noopener">32019L1024</a> (in particular Articles 13–14).</li>
       </ol>
 
       <h3>Italian legislation and public acts</h3>
@@ -2259,7 +2263,7 @@ function observeScroll(el, callback) {
     .style("font-weight", "600")
     .style("letter-spacing", "0.08em")
     .style("fill", "#888888")
-    .text("PROGETTI INSIDE SIN");
+    .text("INSIDE SIN PROJECTS");
 
   const left = [], right = [];
   arcs.forEach(d => {
