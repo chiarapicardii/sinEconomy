@@ -16,7 +16,7 @@ The study integrates administrative records from **OpenCoesione** (public fundin
 
 ```text
 ├── datasets/
-│   ├── source/                            # Original source files (OpenCoesione, MASE)
+│   ├── source/                           # Original source files (OpenCoesione, MASE)
 │   └── processed/                        # Integrated SINEconomy_merged.csv & summary CSVs
 ├── SINEconomy_Pipeline.knwf              # Executable KNIME workflow
 ├── serialization/
