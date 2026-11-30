@@ -29,8 +29,8 @@ g.bind("sin", SIN)
 #Catalog URI
 catalog_uri = SIN["catalog"] 
 dataset_uri = SIN["dataset/SINEconomy_merged"]
-distribution_csv_uri = SIN["distribution/SINEconomy_merged_csv"] 
-distribution_ttl_uri = SIN["distribution/SINEconomy_data_ttl"]
+distribution_csv_uri = SIN["datasets/SINEconomy_merged.csv"] 
+distribution_ttl_uri = SIN["serialization/SINEconomy_data.ttl"]
 license_uri = URIRef("https://creativecommons.org/licenses/by/4.0/")
 
 #Author URI 
@@ -54,8 +54,8 @@ g.add((catalog_uri, RDF.type, DCAT.Catalog))
 g.add((catalog_uri, RDF.type, DCATAPIT.Catalog))
 g.add((catalog_uri, DCT.title, Literal("Catalog merged SIN and OpenCoesione", lang="en")))
 g.add((catalog_uri, DCT.description, Literal("Open Data Catalog on public investments and decontamination policies for National Interest Sites (SIN) in Italy.", lang="en")))
-g.add((catalog_uri, DCT.modified, Literal("2026-09-15", datatype=XSD.date))) 
-g.add((catalog_uri, DCT.modified, Literal("2026-09-15", datatype=XSD.date)))
+g.add((catalog_uri, DCT.modified, Literal("2026-12-17", datatype=XSD.date))) 
+g.add((catalog_uri, DCT.modified, Literal("2026-12-17", datatype=XSD.date)))
 g.add((catalog_uri, DCAT.dataset, dataset_uri))
 g.add((catalog_uri, DCT.publisher, author_uri))
 
@@ -89,6 +89,7 @@ g.add((distribution_csv_uri, RDF.type, DCAT.Distribution))
 g.add((distribution_csv_uri, RDF.type, DCATAPIT.Distribution))
 g.add((distribution_csv_uri, DCT.title, Literal("Distribution CSV SINEconomy_merged")))
 g.add((distribution_csv_uri, DCT.format, URIRef("http://publications.europa.eu/resource/authority/file-type/CSV")))
+g.add((distribution_csv_uri, DCT.license, license_uri))
 g.add((distribution_csv_uri, DCAT.accessURL, URIRef("https://github.com/chiarapicardii/sinEconomy/datasets/SINEconomy_merged.csv")))
 
 g.add((distribution_ttl_uri, RDF.type, DCAT.Distribution))
