@@ -1080,7 +1080,7 @@
       <p><strong>Metadata quality:</strong> <strong>High</strong>. It is accompanied with an .xls detailed metadata file describing all header information. The main corpus includes:</p>
       <ul>
         <li>A standard and unique project code (CUP, Codice Unico Progetto) linked to a local project ID and a reference URL;</li>
-        <li>Last update dates (ensuring sustainability and transparence);</li>
+        <li>Last update dates (ensuring sustainability and transparency);</li>
         <li>Granular information about the region, province, municipality each paired with official ISTAT codes;</li>
         <li>Procedural status indicators and actual execution dates;</li>
         <li>Identifiers of programming authorities but restricted to legal entities, excluding natural persons as it is required by privacy regulations.</li>
@@ -1362,14 +1362,14 @@
                 <li><code>TOT_PAGAMENTI</code>: actual expenses made</li>
               </ul>
             </li>
-            <li><code>OC_DATA_INIZIO_PROGETTO</code>: the date the project was iniated</li>
+            <li><code>OC_DATA_INIZIO_PROGETTO</code>: the date the project was initiated</li>
           </ul>
         </li>
         <li>
           <strong>Row filter.</strong> The set included also project related to culture, tourism, social inclusion, which could have skewed the final result. The data was filtered using the column <code>OC_TEMA_SINTETICO</code> isolating the values retained only under the category "Ambiente"(Environment).
         </li>
         <li>
-          <strong>Temporal information extraction.</strong> Raw string date attributed (<code>OC_DATA_INIZIO_PROGETTO</code>) were parsed into dates formats (<code>yyyy-MM-dd</code>). A date extraction was then executed with the expression node (<code>extract_year($["OC_DATA_INIZIO_PROGETTO"])</code> to isolate the starting year into a standalone numberical value (<code>STARTIN_YEAR</code>). This passage was fundamental to match the project starting after the SIN inclusion in the catalog.
+          <strong>Temporal information extraction.</strong> Raw string date attributed (<code>OC_DATA_INIZIO_PROGETTO</code>) were parsed into dates formats (<code>yyyy-MM-dd</code>). A date extraction was then executed with the expression node (<code>extract_year($["OC_DATA_INIZIO_PROGETTO"])</code> to isolate the starting year into a standalone numerical value (<code>STARTING_YEAR</code>). This passage was fundamental to match the project starting after the SIN inclusion in the catalog.
         </li>
         <li>
           <strong>Computation of the financial data.</strong> With the expression node a new column was computed: the spending percentage [<code>($["TOT_PAGAMENTI"] / $["OC_FINANZ_TOT_PUB_NETTO"]) * 100</code>]. This allows to have a reliable base for the state of the work and to evaluate the efficiency of funding handling.
@@ -1383,7 +1383,7 @@
       <h4>Pipeline for SIN dataset</h4>
       <p>The HTML page was manually transcribed in an Excel sheet then downloaded as a CSV.</p>
       <ul>
-        <li>If the same area extended in two different regions, the id was kept the same but splitted in two lines, one per each region;</li>
+        <li>If the same area extended in two different regions, the id was kept the same but split in two lines, one per each region;</li>
         <li>The original set contained only regions but, to guarantee a higher level of granularity, the corresponding municipality were added.</li>
       </ul>
       <ol class="pipeline">
@@ -1411,7 +1411,7 @@ TRUE => FALSE</code></pre>
         </li>
       </ol>
       <p>
-        The final dataset was saved (<a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/SINEconomy_merged.csv"><code>SINEconomy_merged.by</code></a>) and, using <code>GroupBy</code> nodes two synthetic summary csv files (<a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/sin_status_summary.csv"><code>sin_status_summary</code></a> and <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/SIN_by_region.csv"><code>SIN_by_region</code></a>) to support exploration of data and visualization.
+        The final dataset was saved (<a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/SINEconomy_merged.csv"><code>SINEconomy_merged.csv</code></a>) and, using <code>GroupBy</code> nodes two synthetic summary csv files (<a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/sin_status_summary.csv"><code>sin_status_summary</code></a> and <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/SIN_by_region.csv"><code>SIN_by_region</code></a>) to support exploration of data and visualization.
       </p>
 
       <p class="dq-note">
@@ -1468,12 +1468,12 @@ TRUE => FALSE</code></pre>
 
       <h3 id="fair-principles">FAIR PRINCIPLES and 5-Stars linked open data compliance</h3>
       <p>
-        To demonstrate full alignment with open data requirement and criteria, the integrated set was evaluated following the FAIR data principles and Tim Barners-Lee's 5-Star Linked open data
+        To demonstrate full alignment with open data requirement and criteria, the integrated set was evaluated following the FAIR data principles and Tim Berners-Lee's 5-Star Linked open data
       </p>
 
       <h4>FAIR DATA PRINCIPLES</h4>
       <ol class="fair-grid">
-        <li><strong>Findable:</strong> the catalog, dataset and distributions are described with a national DCAT-AT_IT standard metadata vocabulary and are assigned persistent URIS.</li>
+        <li><strong>Findable:</strong> the catalog, dataset and distributions are described with a national DCAT-AP_IT standard metadata vocabulary and are assigned persistent URIS.</li>
         <li><strong>Accessible:</strong> All data sets and RDF metadata files (.csv and .ttl) are accessible in a public GitHub repository</li>
         <li><strong>Interoperable:</strong> the framework relies on controlled vocabularies and is enriched with external knowledge graphs (Wikidata).</li>
         <li><strong>Reusable:</strong> Available under Creative Commons attribution 4.0, it is open and fully documented ensuring reproducibility and reusage.</li>
