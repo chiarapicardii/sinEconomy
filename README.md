@@ -1,8 +1,8 @@
 # SIN PROJECT: Open data analysis of public financial investments on Italian Contaminated Sites (SIN)
 
-Datasets covered by: [Data License: CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+Datasets covered by: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Codes covered by: [Code License: MIT](https://opensource.org/license/mit)
+Codes covered by: [MIT](https://opensource.org/license/mit)
 
 ## Project Overview
 It is an open-data research project developed for the **Open Access and Digital Ethics** course (A.Y. 2025/2026) within the Master's Degree in *Digital Humanities and Digital Knowledge* (DHDK) at the University of Bologna. 
