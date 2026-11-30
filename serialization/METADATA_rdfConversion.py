@@ -55,7 +55,6 @@ g.add((catalog_uri, RDF.type, DCATAPIT.Catalog))
 g.add((catalog_uri, DCT.title, Literal("Catalog merged SIN and OpenCoesione", lang="en")))
 g.add((catalog_uri, DCT.description, Literal("Open Data Catalog on public investments and decontamination policies for National Interest Sites (SIN) in Italy.", lang="en")))
 g.add((catalog_uri, DCT.modified, Literal("2026-12-17", datatype=XSD.date))) 
-g.add((catalog_uri, DCT.modified, Literal("2026-12-17", datatype=XSD.date)))
 g.add((catalog_uri, DCAT.dataset, dataset_uri))
 g.add((catalog_uri, DCT.publisher, author_uri))
 

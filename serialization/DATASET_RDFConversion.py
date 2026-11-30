@@ -1,7 +1,7 @@
 import re
 import pandas as pd
 from rdflib import Graph, Literal, Namespace, URIRef
-from rdflib.namespace import DCTERMS, RDF, XSD
+from rdflib.namespace import DCTERMS, RDF, RDFS, XSD
 
 
 def clean_text(value: str) -> str:
@@ -44,6 +44,7 @@ g = Graph()
 
 CLV = Namespace("https://w3id.org/italia/onto/CLV#")       # Core Location Vocabulary IT
 PROJECT = Namespace("https://w3id.org/italia/onto/Project/")
+SIN_SITE = Namespace("https://github.com/chiarapicardii/sinEconomy/project#")
 EX_ONT = Namespace("https://github.com/chiarapicardii/sinEconomy/ontology#")
 SIN = Namespace("https://github.com/chiarapicardii/sinEconomy/project#")
 SCHEMA = Namespace("https://schema.org/")
@@ -79,6 +80,8 @@ WIKIDATA_REGIONS = {
     "VENETO": "http://www.wikidata.org/entity/Q1243",
 }
 
+CONTAMINATED_SITE_CLASS = URIRef("https://www.wikidata.org/wiki/Q5164914")
+
 # Iteration for each line adding them in the graph triples
 for idx, row in df.iterrows():
     cup = str(row.get("COD_LOCALE_PROGETTO", f"PROJ_{idx}")).strip()
@@ -98,8 +101,12 @@ for idx, row in df.iterrows():
         g.add((proj_uri, EX_ONT.sinStatus, Literal(sin_status)))
 
     denominazione = clean_text(row.get("Denominazione Sito", ""))
-    if denominazione and denominazione != "nan":
-        g.add((Literal(denominazione), RDF.type, URIRef("https://www.wikidata.org/wiki/Q5164914")))
+    if denominazione and denominazione.lower() != "nan":
+        site_slug = denominazione.upper().replace(" ", "_").replace("/", "_")
+        site_uri = SIN_SITE[site_slug]
+        g.add((site_uri, RDF.type, CONTAMINATED_SITE_CLASS))
+        g.add((site_uri, RDFS.label, Literal(denominazione, lang="it")))
+        g.add((proj_uri, SCHEMA.location, site_uri))
 
     data_inizio = str(row.get("OC_DATA_INIZIO_PROGETTO", "")).strip()
     if data_inizio and data_inizio != "nan":
