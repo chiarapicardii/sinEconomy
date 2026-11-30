@@ -12,7 +12,7 @@ The SIN PROJECT aims at analyzing public financial investments and their adminis
 The study integrates administrative records from **OpenCoesione** (public funding for environmental remediation) with the official **MASE / ISPRA SIN Registry** (Sites of National Interest / *Siti di Interesse Nazionale*). It evaluates spatial allocation paradoxes and administrative spending execution across Italian contaminated perimeters.
 
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 ├── datasets/
