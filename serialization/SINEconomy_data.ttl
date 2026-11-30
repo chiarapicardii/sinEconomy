@@ -3905,7 +3905,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0018> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0018" ;
-    dct:title "Interventi di Messa in sicurezza e bonifica delle aree di competenza pubblica con presenza di CIC. Bonifica del sito denominato ¿Area 8 ¿ Scuola San Francesco¿"@it ;
+    dct:title "Interventi di Messa in sicurezza e bonifica delle aree di competenza pubblica con presenza di CIC. Bonifica del sito denominato Area 8 – Scuola San Francesco"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 64.47 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#CROTONE_–_CASSANO_–_CERCHIARA> ;
@@ -3954,7 +3954,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0029> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0029" ;
-    dct:title "Progetto di chiusura e post gestione ai sensi dell'art. 12 del D.lgs. 36/2003 ¿ Discarica in Procedura di Infrazione UE n. 2011/2215"@it ;
+    dct:title "Progetto di chiusura e post gestione ai sensi dell'art. 12 del D.lgs. 36/2003 – Discarica in Procedura di Infrazione UE n. 2011/2215"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 20.0 ;
     schema:startDate "2017-10-16"^^xsd:date ;
@@ -3978,7 +3978,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0031> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0031" ;
-    dct:title "Progetto di chiusura e post gestione ai sensi dell'art. 12 del D.lgs. 36/2003 ¿ Discarica in Procedura di Infrazione UE n. 2011/2215"@it ;
+    dct:title "Progetto di chiusura e post gestione ai sensi dell'art. 12 del D.lgs. 36/2003 – Discarica in Procedura di Infrazione UE n. 2011/2215"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 74.29 ;
     schema:startDate "2017-10-16"^^xsd:date ;
@@ -4037,7 +4037,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0036> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0036" ;
-    dct:title "Ex discarica le LAME - Caratterizzazione e interventi ambientali ¿ Comune di Frosinone"@it ;
+    dct:title "Ex discarica le LAME - Caratterizzazione e interventi ambientali – Comune di Frosinone"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 6.4 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#BACINO_DEL_FIUME_SACCO> ;
@@ -4062,7 +4062,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0047> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0047" ;
-    dct:title "Bonifica del sito in Loc. Salciaia ¿ Casserello tra i Comuni di Follonica e Scarlino"@it ;
+    dct:title "Bonifica del sito in Loc. Salciaia – Casserello tra i Comuni di Follonica e Scarlino"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 59.65 ;
     schema:startDate "2017-10-12"^^xsd:date ;
@@ -4088,7 +4088,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0049> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0049" ;
-    dct:title "Bonifica, mediante bio¿phytoremediation (Primo Lotto)"@it ;
+    dct:title "Bonifica, mediante biophytoremediation (Primo Lotto)"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 13.37 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#NAPOLI_ORIENTALE> ;
@@ -4114,7 +4114,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0053> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0053" ;
-    dct:title "Lavori di completamento delle attività di bonifica dell'ex area eternit nel SIN di Bagnoli¿Coroglio"@it ;
+    dct:title "Lavori di completamento delle attività di bonifica dell'ex area eternit nel SIN di BagnoliCoroglio"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 98.4 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#NAPOLI_ORIENTALE> ;
@@ -4153,7 +4153,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0057> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0057" ;
-    dct:title "Realizzazione intervento di chiusura e post gestione ex art. 12 d.lgs. 36/03 ¿ COBEMA srl"@it ;
+    dct:title "Realizzazione intervento di chiusura e post gestione ex art. 12 d.lgs. 36/03 – COBEMA srl"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 58.7 ;
     schema:startDate "2019-12-23"^^xsd:date ;
@@ -4165,7 +4165,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0061> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0061" ;
-    dct:title "Messa in sicurezza e chiusura definitiva della discarica pubblica dismessa, ubicata in località ¿Aurora¿, in agro del Comune di Cepagatti (PE)"@it ;
+    dct:title "Messa in sicurezza e chiusura definitiva della discarica pubblica dismessa, ubicata in località Aurora, in agro del Comune di Cepagatti (PE)"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 56.73 ;
     schema:startDate "2019-03-05"^^xsd:date ;
@@ -4177,7 +4177,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0062> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0062" ;
-    dct:title "MOLO SALI ¿ collegamento voltatesta con Marginamento Canale Nord."@it ;
+    dct:title "MOLO SALI – collegamento voltatesta con Marginamento Canale Nord."@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 0.0 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#VENEZIA_(PORTO_MARGHERA)> ;
@@ -4281,7 +4281,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0234> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0234" ;
-    dct:title "Progetto Esecutivo ¿ Interv. di Bonifica/MISP e Ripristino Amb. dell'Area di Cava di Monte Calvario per la fruibilità a parco"@it ;
+    dct:title "Progetto Esecutivo – Interv. di Bonifica/MISP e Ripristino Amb. dell'Area di Cava di Monte Calvario per la fruibilità a parco"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 27.28 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#BIANCAVILLA> ;
@@ -4366,7 +4366,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0545> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0545" ;
-    dct:title "Patrimonio Immobiliare di AGRIS SARDEGNA ¿ Agenzia Regionale ¿ Programma Bonifica coperture in cemento amianto"@it ;
+    dct:title "Patrimonio Immobiliare di AGRIS SARDEGNA – Agenzia Regionale – Programma Bonifica coperture in cemento amianto"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 71.15 ;
     schema:startDate "2019-05-29"^^xsd:date ;
@@ -4378,7 +4378,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0548> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0548" ;
-    dct:title "Bonifica dall'amianto del sito denominato ¿ex Cementir¿ nell'agglomerato industriale di Porto Torres"@it ;
+    dct:title "Bonifica dall'amianto del sito denominato ex Cementir nell'agglomerato industriale di Porto Torres"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 53.16 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#AREE_INDUSTRIALI_DI_PORTO_TORRES> ;
@@ -4445,7 +4445,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0596> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0596" ;
-    dct:title "Arruolamento e follow up ¿Coorte dei nati¿ Valle del Sacco"@it ;
+    dct:title "Arruolamento e follow up Coorte dei nati Valle del Sacco"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 10.0 ;
     schema:startDate "2021-10-01"^^xsd:date ;
@@ -4563,7 +4563,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0706> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0706" ;
-    dct:title "Opere di bonifica della darsena dell'ex Arsenale militare in La Maddalena e delle aree adiacenti¿"@it ;
+    dct:title "Opere di bonifica della darsena dell'ex Arsenale militare in La Maddalena e delle aree adiacenti"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 12.89 ;
     schema:startDate "2022-01-01"^^xsd:date ;
@@ -4648,7 +4648,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0718> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0718" ;
-    dct:title "Indagini integrative propedeutiche alla progettazione e predisposizione del documento di fattibilità delle alternative progettuali, del progetto di fattibilità tecnica ed economica e del progetto definitivo della bonifica/MISP dell'area denominata ¿Bacino 1¿ per la parte di competenza pubblica"@it ;
+    dct:title "Indagini integrative propedeutiche alla progettazione e predisposizione del documento di fattibilità delle alternative progettuali, del progetto di fattibilità tecnica ed economica e del progetto definitivo della bonifica/MISP dell'area denominata Bacino 1 per la parte di competenza pubblica"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 65.12 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#ORBETELLO_AREA_EX-SITOCO> ;
@@ -4661,7 +4661,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0719> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0719" ;
-    dct:title "Progettazione esecutiva dell'intervento di bonifica dell'Area denominata ¿BACINO 2¿"@it ;
+    dct:title "Progettazione esecutiva dell'intervento di bonifica dell'Area denominata BACINO 2"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 87.78 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#ORBETELLO_AREA_EX-SITOCO> ;
@@ -4674,7 +4674,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0720> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0720" ;
-    dct:title "Progettazione esecutiva dell'intervento di bonifica dell'Area denominata ¿B1/B2\" o \"Bacino 2 - area lagunare\""@it ;
+    dct:title "Progettazione esecutiva dell'intervento di bonifica dell'Area denominata B1/B2\" o \"Bacino 2 - area lagunare\""@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 88.98 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#ORBETELLO_AREA_EX-SITOCO> ;
@@ -4700,7 +4700,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0722> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0722" ;
-    dct:title "C 2.1 Adozione di misure di prevenzione e mitigazione della contaminazione nell'Area Residenziale Viale da Verrazzano (Comune di Carrara) ¿ Solo progettazione"@it ;
+    dct:title "C 2.1 Adozione di misure di prevenzione e mitigazione della contaminazione nell'Area Residenziale Viale da Verrazzano (Comune di Carrara) – Solo progettazione"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 0.0 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#MASSA_E_CARRARA> ;
@@ -4751,7 +4751,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MATTMDGSTA_23_0750> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MATTMDGSTA_23_0750" ;
-    dct:title "Bonifica ex discarica RSU del Comune Sernaglia della Battaglia, (TV) ¿ località Masarole"@it ;
+    dct:title "Bonifica ex discarica RSU del Comune Sernaglia della Battaglia, (TV) – località Masarole"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 0.0 ;
     schema:startDate "2016-09-01"^^xsd:date ;
@@ -5294,7 +5294,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MISEB091_1> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MISEB091_1" ;
-    dct:title "Interventi di miglioramento strutturale e completamento dell iter tecnico amministrativo connessa alla chiusura e post-gestione della discarica controllata di Serra Le Brecce del comune di Avigliano -PZ-"@it ;
+    dct:title "Interventi di miglioramento strutturale e completamento dell iter tecnico amministrativo connessa alla chiusura e post-gestione della discarica controllata di Serra Le Brecce del comune di Avigliano -PZ"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2017-03-17"^^xsd:date ;
@@ -5355,7 +5355,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MISEB091_2> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MISEB091_2" ;
-    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Montescuro Colla del comune di Maratea -PZ-"@it ;
+    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Montescuro Colla del comune di Maratea -PZ"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2017-05-01"^^xsd:date ;
@@ -5403,7 +5403,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MISEB091_3> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MISEB091_3" ;
-    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Farisi del comune di Sant Angelo le Fratte -PZ-"@it ;
+    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Farisi del comune di Sant Angelo le Fratte -PZ"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2017-03-17"^^xsd:date ;
@@ -5415,7 +5415,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MISEB091_4> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MISEB091_4" ;
-    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Albero del comune di Rapolla -PZ-"@it ;
+    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Albero del comune di Rapolla -PZ"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2017-04-01"^^xsd:date ;
@@ -5427,7 +5427,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MISEB091_4.1> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MISEB091_4.1" ;
-    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Albero del comune di Rapolla. CARATTERIZZAZIONE -PZ-"@it ;
+    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Albero del comune di Rapolla. CARATTERIZZAZIONE -PZ"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2017-04-01"^^xsd:date ;
@@ -5439,7 +5439,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1MISEB091_5> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1MISEB091_5" ;
-    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Venita del comune di Ferrandina -MT-"@it ;
+    dct:title "Interventi di chiusura e messa in sicurezza della discarica controllata di localita Venita del comune di Ferrandina -MT"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#AREE_INDUSTRIALI_DELLA_VAL_BASENTO> ;
@@ -7501,7 +7501,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1PUFE2.500203> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1PUFE2.500203" ;
-    dct:title "Caratterizzazione della ex discarica r.s.u. sita in località ¿Cenerata¿_STORNARELLA (FG)"@it ;
+    dct:title "Caratterizzazione della ex discarica r.s.u. sita in località Cenerata_STORNARELLA (FG)"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 94.38 ;
     schema:startDate "2012-04-24"^^xsd:date ;
@@ -7814,7 +7814,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1PUPA2.500077> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1PUPA2.500077" ;
-    dct:title "Caratterizzazione della ex discarica r.s.u. sita in località ¿Cenerata¿_STORNARELLA (FG)"@it ;
+    dct:title "Caratterizzazione della ex discarica r.s.u. sita in località Cenerata_STORNARELLA (FG)"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 59.61 ;
     schema:startDate "2012-04-24"^^xsd:date ;
@@ -8610,7 +8610,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1SI11217> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1SI11217" ;
-    dct:title "Messa in sicurezza di emergenza della discarica sita nella c.da Castriciani ZuppÃ del Comune di Terme Vigliatore (ME)"@it ;
+    dct:title "Messa in sicurezza di emergenza della discarica sita nella c.da Castriciani Zuppà del Comune di Terme Vigliatore (ME)"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 79.54 ;
     schema:startDate "2008-09-04"^^xsd:date ;
@@ -10235,7 +10235,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1SI84> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1SI84" ;
-    dct:title "Messa in sicurezza d'emergenza sito minerario dismesso in localita' Cozzo Disi nel comune di Casteltermini"@it ;
+    dct:title "Messa in sicurezza d'emergenza sito minerario dismesso in località Cozzo Disi nel comune di Casteltermini"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 99.7 ;
     schema:startDate "2007-12-18"^^xsd:date ;
@@ -10428,7 +10428,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#1VE16292> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "1VE16292" ;
-    dct:title "PROGETTO ESECUTIVO DI POTENZIAMENTO DELLE RISERVE TERMICHE DEGLI IMPIANTI IDROVORI. (PROGETTO GENERALE IMPORTO Â¿ 8.500.000,00) - PROGETTO 1° STRALCIO - IMPORTO Â¿ 2.500.000,00 2° LOTTO FUNZIONALE Â¿ 500.000,00"@it ;
+    dct:title "PROGETTO ESECUTIVO DI POTENZIAMENTO DELLE RISERVE TERMICHE DEGLI IMPIANTI IDROVORI. (PROGETTO GENERALE IMPORTO Â 8.500.000,00) - PROGETTO 1° STRALCIO - IMPORTO Â 2.500.000,00 2° LOTTO FUNZIONALE Â 500.000,00"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 90.64 ;
     schema:startDate "2005-01-17"^^xsd:date ;
@@ -10562,7 +10562,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#27AB32001900030002> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "27AB32001900030002" ;
-    dct:title "Comune di San Giovanni Lipioni - Bonifica discarica pubblica localita' Malvo"@it ;
+    dct:title "Comune di San Giovanni Lipioni - Bonifica discarica pubblica località Malvo"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 56.29 ;
     schema:startDate "2012-09-04"^^xsd:date ;
@@ -10574,7 +10574,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#27AB32001900030003> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "27AB32001900030003" ;
-    dct:title "Comune di Monteodorisio - Bonifica discarica localita' Cantalupo"@it ;
+    dct:title "Comune di Monteodorisio - Bonifica discarica località Cantalupo"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 72.23 ;
     schema:startDate "2013-09-17"^^xsd:date ;
@@ -10586,7 +10586,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#27AB32001900030004> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "27AB32001900030004" ;
-    dct:title "Comune di Pennadomo - Bonifica discarica localita' Fonte Canale"@it ;
+    dct:title "Comune di Pennadomo - Bonifica discarica località Fonte Canale"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 82.08 ;
     schema:startDate "2013-05-23"^^xsd:date ;
@@ -10598,7 +10598,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#27AB32001900030005> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "27AB32001900030005" ;
-    dct:title "Comune di Lama dei Peligni_localita'ÃÂ \"Colle Cieco\""@it ;
+    dct:title "Comune di Lama dei Peligni_località\"Colle Cieco\""@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 28.0 ;
     schema:startDate "2016-01-15"^^xsd:date ;
@@ -10620,7 +10620,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#2BA15_2017_20> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "2BA15_2017_20" ;
-    dct:title "Infrastrutturazione nuova area artigianale \"\"Zona D3\"\" I Lotto -Scanzano Jonico (MT) -"@it ;
+    dct:title "Infrastrutturazione nuova area artigianale \"\"Zona D3\"\" I Lotto -Scanzano Jonico (MT)"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 85.58 ;
     schema:startDate "2018-02-15"^^xsd:date ;
@@ -10970,7 +10970,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#3PIPBAN-17263> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "3PIPBAN-17263" ;
-    dct:title "(REG_POR-FESR_2012_20148) Recupero e riqualificazione del sito denominato ¿Ex Lavalle¿ per la realizzazione di un'area di insediamento produttivo"@it ;
+    dct:title "(REG_POR-FESR_2012_20148) Recupero e riqualificazione del sito denominato Ex Lavalle per la realizzazione di un'area di insediamento produttivo"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2012-09-03"^^xsd:date ;
@@ -11413,7 +11413,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#6TO1251034_1> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "6TO1251034_1" ;
-    dct:title "1251034/1-Riqualificazione del polo industriale di Piombino nell'ambito dell'ADP del 24-4-2014 - Asse I - azione II ¿ Messa in sicurezza operativa bonifica di interesse della falda e del suolo"@it ;
+    dct:title "1251034/1-Riqualificazione del polo industriale di Piombino nell'ambito dell'ADP del 24-4-2014 - Asse I - azione II – Messa in sicurezza operativa bonifica di interesse della falda e del suolo"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 0.34 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#PIOMBINO> ;
@@ -11426,7 +11426,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#6TO125640> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "6TO125640" ;
-    dct:title "Messa in sicurezza dell'ex discarica RR.SS.UU. in loc. Monte Mario di Cinigiano- 2? stralcio -"@it ;
+    dct:title "Messa in sicurezza dell'ex discarica RR.SS.UU. in loc. Monte Mario di Cinigiano- 2° stralcio"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2008-08-25"^^xsd:date ;
@@ -11450,7 +11450,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#6TO126112> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "6TO126112" ;
-    dct:title "Messa in sicurezza permanente della ex discarica del Coderino in localit? Iolo-Fase 2-"@it ;
+    dct:title "Messa in sicurezza permanente della ex discarica del Coderino in localit? Iolo-Fase 2"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2005-07-31"^^xsd:date ;
@@ -11619,7 +11619,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#7LA19022MP000000001> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "7LA19022MP000000001" ;
-    dct:title "Ex Cartiera - Caratterizzazione e MiSE - Comune di Ferentino -"@it ;
+    dct:title "Ex Cartiera - Caratterizzazione e MiSE - Comune di Ferentino"@it ;
     ex-ont:sinStatus "INSIDE_SIN" ;
     ex-ont:spendingPercentage 25.25 ;
     schema:location <https://github.com/chiarapicardii/sinEconomy/project#BACINO_DEL_FIUME_SACCO> ;
@@ -12392,7 +12392,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#7PUA0602.78> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "7PUA0602.78" ;
-    dct:title "MISE ex discarica rsu in localita' San Nicola La Guardia - ANDRIA"@it ;
+    dct:title "MISE ex discarica rsu in località San Nicola La Guardia - ANDRIA"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 50.08 ;
     schema:startDate "2014-01-01"^^xsd:date ;
@@ -12404,7 +12404,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#7PUA0602.82> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "7PUA0602.82" ;
-    dct:title "Lavori di Bonifica e messa in sicurezza permanente della ex discarica comunale in localita' Campo Scarano"@it ;
+    dct:title "Lavori di Bonifica e messa in sicurezza permanente della ex discarica comunale in località Campo Scarano"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 83.49 ;
     schema:startDate "2014-01-01"^^xsd:date ;
@@ -12798,7 +12798,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#7PUB0203.18> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "7PUB0203.18" ;
-    dct:title "Esecuzione piano di caratterizzazione e ADR ex discarica rsu in localitàagliate -"@it ;
+    dct:title "Esecuzione piano di caratterizzazione e ADR ex discarica rsu in localitàagliate"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 0.0 ;
     schema:startDate "2014-01-01"^^xsd:date ;
@@ -12845,7 +12845,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#7PUB0203.22> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "7PUB0203.22" ;
-    dct:title "Indagini integrative di caratterizzazione e ADR area degradata via Verga -"@it ;
+    dct:title "Indagini integrative di caratterizzazione e ADR area degradata via Verga"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 0.0 ;
     schema:startDate "2014-01-01"^^xsd:date ;
@@ -13003,7 +13003,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#7PUB0203.9> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "7PUB0203.9" ;
-    dct:title "Esecuzione piano di caratterizzazioneex discarica rsu in localita' Specchia dei Mori -"@it ;
+    dct:title "Esecuzione piano di caratterizzazioneex discarica rsu in località Specchia dei Mori"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 0.0 ;
     schema:startDate "2014-01-01"^^xsd:date ;
@@ -13377,7 +13377,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#9CA16046BP000000001> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "9CA16046BP000000001" ;
-    dct:title "'Messa in sicurezza permanente della discarica comunale di rifiuti solidi urbani in localita' Bosco Cacciarano nel comune di Pago Veiano (BN)'"@it ;
+    dct:title "'Messa in sicurezza permanente della discarica comunale di rifiuti solidi urbani in località Bosco Cacciarano nel comune di Pago Veiano (BN)'"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 100.0 ;
     schema:startDate "2016-12-21"^^xsd:date ;
@@ -13759,7 +13759,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#9CA17064PP000000001> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "9CA17064PP000000001" ;
-    dct:title "'Opere complementari all'intervento principale di bonifica e messa in sicurezza permanente della ex discarica dei rifiuti solidi urbani, ubicata alla localita' Cesine' nel Comune di Sant'Angelo all'Esca"@it ;
+    dct:title "'Opere complementari all'intervento principale di bonifica e messa in sicurezza permanente della ex discarica dei rifiuti solidi urbani, ubicata alla località Cesine' nel Comune di Sant'Angelo all'Esca"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 88.82 ;
     schema:startDate "2018-07-31"^^xsd:date ;
@@ -13843,7 +13843,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#9CA18001BP000000008> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "9CA18001BP000000008" ;
-    dct:title "Campoli del Monte Taburno - 'Bonifica e messa in sicurezza della discarica di RSU sita in localita' Santa Maria'"@it ;
+    dct:title "Campoli del Monte Taburno - 'Bonifica e messa in sicurezza della discarica di RSU sita in località Santa Maria'"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 6.11 ;
     schema:startDate "2018-09-14"^^xsd:date ;
@@ -14047,7 +14047,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#9CA18001BP000000025> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "9CA18001BP000000025" ;
-    dct:title "Comune di Sessa Cilento - Lavori per la messa in sicurezza della discarica comunale in localita' Montagna di Mercato"@it ;
+    dct:title "Comune di Sessa Cilento - Lavori per la messa in sicurezza della discarica comunale in località Montagna di Mercato"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 89.65 ;
     schema:startDate "2018-05-24"^^xsd:date ;
@@ -14143,7 +14143,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#9CA18001BP000000034> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "9CA18001BP000000034" ;
-    dct:title "Comune di Pannarano :'Bonifica e messa in sicurezza della discarica comunale alla via BOSCO CACCELLE nel Comune di Pannarano (BN)'-"@it ;
+    dct:title "Comune di Pannarano :'Bonifica e messa in sicurezza della discarica comunale alla via BOSCO CACCELLE nel Comune di Pannarano (BN)'"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 16.39 ;
     schema:startDate "2018-01-16"^^xsd:date ;
@@ -14599,7 +14599,7 @@
 <https://github.com/chiarapicardii/sinEconomy/project#9CAPSRC-B.AV06> a ex-ont:RemediationProject,
         project:PublicInvestmentProject ;
     dct:identifier "9CAPSRC-B.AV06" ;
-    dct:title "Indagini Preliminari sulla discarica comunale non pi¿ in esercizio ubicata in località Pannizza - CSPI 4051C001"@it ;
+    dct:title "Indagini Preliminari sulla discarica comunale non pi in esercizio ubicata in località Pannizza - CSPI 4051C001"@it ;
     ex-ont:sinStatus "OUTSIDE_SIN" ;
     ex-ont:spendingPercentage 0.0 ;
     schema:startDate "2016-04-26"^^xsd:date ;
