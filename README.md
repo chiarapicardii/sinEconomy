@@ -19,12 +19,10 @@ The study integrates administrative records from **OpenCoesione** (public fundin
 │   ├── source/                            # Original source files (OpenCoesione, MASE)
 │   └── processed/                        # Integrated SINEconomy_merged.csv & summary CSVs
 ├── SINEconomy_Pipeline.knwf              # Executable KNIME workflow
-
 ├── serialization/
 │   ├── DATASET_RDFConversion.py          # Python RDF serialization script
 │   ├── SINEconomy_metadata_v2.ttl        # DCAT-AP_IT Metadata catalog (.ttl)
 │   └── SINEconomy_data.ttl               # Triplified dataset (.ttl)
 |   └── METADATA_rdfConversion.py         # Python RDF metadata serialization script
-
 ├── LICENSE                               # MIT License file for source code
 └── README.md                           
