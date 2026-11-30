@@ -16,21 +16,21 @@ The study integrates administrative records from **OpenCoesione** (public fundin
 
 ```text
 ├── datasets/
-│   ├── source/                                 # Original source files (OpenCoesione, MASE)
-│   ├── SINEconomy_merged.csv                   # Main integrated dataset
-│   ├── SIN_by_region.csv                       # Regional summary (INSIDE_SIN vs OUTSIDE_SIN)
-│   ├── SIN_extension.csv                       # SIN surface extension (land & marine hectares)
-│   ├── SIN_moneyGiven_and_Spent.csv            # Allocated funds vs actual expenses by SIN status
-│   ├── economy_by_region.csv                   # Total public funds & projects by region
-│   ├── openCoesione_cleaned.csv                # Cleaned & normalized OpenCoesione dataset
-│   ├── sin_comuni_added.csv                    # MASE SIN registry enriched with municipalities
-│   └── sin_status_summary.csv                  # Macro-category summary (INSIDE_SIN vs OUTSIDE_SIN)
+│   ├── source/                           # Original source files (OpenCoesione, MASE)
+│   ├── SINEconomy_merged.csv             # Main integrated dataset
+│   ├── SIN_by_region.csv                 # Regional summary (INSIDE_SIN vs OUTSIDE_SIN)
+│   ├── SIN_extension.csv                 # SIN surface extension (land & marine hectares)
+│   ├── SIN_moneyGiven_and_Spent.csv      # Allocated funds vs actual expenses by SIN status
+│   ├── economy_by_region.csv             # Total public funds & projects by region
+│   ├── openCoesione_cleaned.csv          # Cleaned & normalized OpenCoesione dataset
+│   ├── sin_comuni_added.csv              # MASE SIN registry enriched with municipalities
+│   └── sin_status_summary.csv            # Macro-category summary (INSIDE_SIN vs OUTSIDE_SIN)
 ├── serialization/
-│   ├── DATASET_RDFConversion.py                # Python RDF dataset serialization script
-│   ├── METADATA_rdfConversion.py               # Python RDF metadata serialization script
-│   ├── SINEconomy_data.ttl                     # Triplified dataset (.ttl)
-│   └── METADATA_SINEconomy_serialized.ttl      # DCAT-AP_IT Metadata catalog (.ttl)
-├── SINProject.knwf                             # Executable KNIME workflow
-├── index.html                                  # One-page project documentation & D3.js visualizations
-├── LICENSE                                     # MIT License file for source code
-└── README.md                                   # Project overview and repository documentation
+│   ├── DATASET_RDFConversion.py          # Python RDF dataset serialization script
+│   ├── METADATA_rdfConversion.py         # Python RDF metadata serialization script
+│   ├── METADATA_SINEconomy_serialized.ttl  # DCAT-AP_IT Metadata catalog (.ttl)
+│   └── SINEconomy_data.ttl               # Triplified dataset (.ttl)
+├── SINEconomy_Pipeline.knwf              # Executable KNIME workflow
+├── index.html                            # One-page project documentation & D3.js visualizations
+├── LICENSE                               # MIT License file for source code
+└── README.md                             # Project overview and repository documentation
