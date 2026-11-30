@@ -1,0 +1,2511 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Sin project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-alt: #F8F8F8;
+    --ink: #000000;
+    --ink-soft: #666666;
+    --accent: #2F5233;
+    --accent-light: #4ADE80;
+    --line: #E5E5E5;
+    --inside-color: #3b5998;
+    --outside-color: #6bb955;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0;
+    letter-spacing: -0.02em;
+  }
+
+  p { margin: 0 0 1.2em 0; }
+  a { color: var(--accent); text-decoration: none; transition: all 0.25s ease; font-weight: 600; }
+  a:hover { color: var(--ink); text-decoration: underline; }
+
+  .wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 50px;
+  }
+
+  @media (max-width: 768px) {
+    .wrap { padding: 0 24px; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-mark {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+  /* Custom nav dropdown */
+  .nav-doc-dropdown {
+    position: relative;
+  }
+  .nav-doc-trigger {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+  .nav-doc-trigger:hover,
+  .nav-doc-dropdown.open .nav-doc-trigger {
+    color: var(--ink);
+  }
+  .nav-doc-trigger svg {
+    width: 10px;
+    height: 10px;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    fill: none;
+    transition: transform 0.25s ease;
+  }
+  .nav-doc-dropdown.open .nav-doc-trigger svg {
+    transform: rotate(180deg);
+  }
+  .nav-doc-panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: -20px;
+    width: 320px;
+    max-height: 0;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease;
+    pointer-events: none;
+    z-index: 1000;
+  }
+  .nav-doc-dropdown.open .nav-doc-panel {
+    max-height: 75vh;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    overflow-y: auto;
+  }
+  .nav-doc-panel-list {
+    list-style: none;
+    margin: 0;
+    padding: 8px 0;
+  }
+  .nav-doc-panel-list li {
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-doc-panel-list li:last-child {
+    border-bottom: none;
+  }
+  .nav-doc-panel-list button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+  }
+  .nav-doc-panel-list button:hover {
+    background-color: var(--bg-alt);
+    color: var(--accent);
+    padding-left: 24px;
+  }
+
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 110px 0;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+
+  section.alt-bg {
+    background: var(--bg-alt);
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(3rem, 7vw, 5.2rem);
+    margin-bottom: 36px;
+    line-height: 1.05;
+  }
+
+  .hero-lede {
+    font-size: 21px;
+    color: var(--ink-soft);
+    max-width: 68ch;
+    line-height: 1.7;
+    margin-bottom: 60px;
+    font-weight: 500;
+  }
+
+  h2 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-size: 24px;
+    margin: 48px 0 20px 0;
+    color: var(--ink);
+  }
+
+  h4 {
+    font-size: 19px;
+    margin: 32px 0 16px 0;
+    color: var(--ink);
+  }
+
+  .section-intro {
+    font-size: 20px;
+    color: var(--ink-soft);
+    max-width: 72ch;
+    margin-bottom: 50px;
+    line-height: 1.75;
+    font-weight: 500;
+  }
+
+  /* HERO SECTION */
+  #hero {
+    padding-top: 160px;
+    padding-bottom: 110px;
+  }
+
+  .rqs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+    margin: 50px 0 20px;
+  }
+
+  .rq-card {
+    display: block;
+    padding: 28px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+  }
+
+  .rq-card:hover {
+    border-color: var(--ink);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  .rq-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .rq-jump {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .rq-text {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  /* SCENARIO & STATS */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr;
+    gap: 70px;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .scenario-grid { grid-template-columns: 1fr; gap: 50px; }
+  }
+
+  .quote {
+    border-left: 4px solid var(--accent);
+    padding-left: 26px;
+    margin: 36px 0;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--ink);
+    font-style: italic;
+    background: #F4F7F4;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .quote-attr {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 12px;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .stat-column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .stat-item {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 30px;
+    border-radius: 8px;
+  }
+
+  .alt-bg .stat-item {
+    background: #ffffff;
+  }
+
+  .stat-num {
+    font-size: 3.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* LISTS & TEXT BLOCKS */
+  .doc-text {
+    max-width: 82ch;
+  }
+
+  .doc-text ul, .doc-text ol {
+    margin: 0 0 28px 0;
+    padding-left: 24px;
+  }
+
+  .doc-text li {
+    font-size: 17.5px;
+    color: var(--ink);
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  .doc-text code {
+    font-family: monospace;
+    background: #EFEFEF;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14.5px;
+  }
+
+  /* CHART WRAPPERS & STYLING */
+  .chart-block {
+    margin: 60px 0;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 36px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+
+  .chart-header {
+    margin-bottom: 24px;
+  }
+
+  .chart-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .chart-subtitle {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .chart-svg-wrap {
+    width: 100%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .chart-caption {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    margin-top: 20px;
+    line-height: 1.6;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+
+  .d3-tooltip {
+    position: absolute;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    z-index: 50;
+    line-height: 1.5;
+    transition: opacity 0.15s ease;
+  }
+  .d3-tooltip strong { display: block; font-size: 14px; margin-bottom: 2px; }
+  .d3-tooltip .val { font-weight: 700; color: var(--accent); }
+
+  .legend-box {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; }
+  .legend-badge { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+
+  /* FOOTER */
+  footer {
+    background: var(--bg);
+    padding: 90px 0 60px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  footer h3 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+  }
+
+  footer p {
+    color: var(--ink-soft);
+    max-width: 65ch;
+    font-size: 16px;
+  }
+
+  .footer-meta {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ===== DATASETS ===== */
+  #datasets h4 { font-size: 22px; margin: 0 0 20px; }
+
+  #datasets .ds-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 36px 40px 28px;
+    margin: 0 0 36px;
+  }
+  #datasets .ds-card p { font-size: 17px; margin-bottom: 16px; }
+  #datasets .ds-card p > strong:first-child {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  #datasets .ds-card > ul {
+    list-style: disc;
+    padding: 0 0 0 24px;
+    margin: 12px 0 0;
+  }
+  #datasets .ds-card > ul > li {
+    font-size: 17px;
+    line-height: 1.7;
+    margin: 0 0 8px;
+  }
+
+  #datasets .ds-subsets {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+  #datasets .ds-subsets > li {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent-light);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin: 0;
+  }
+  #datasets .ds-subsets > li > strong {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 14px;
+    color: var(--accent);
+  }
+  #datasets .ds-subsets li ul { list-style: none; padding: 0; margin: 0; }
+  #datasets .ds-subsets li ul li { font-size: 16px; line-height: 1.6; margin: 0 0 10px; }
+  #datasets .ds-subsets li ul li strong {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ===== DATA QUALITY ===== */
+  #data-quality .dq-dims {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+  }
+  #data-quality .dq-dims > li {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 32px 34px;
+    margin: 0;
+  }
+  #data-quality .dq-dims > li:first-child { grid-column: 1 / -1; }
+  #data-quality .dq-dims > li > strong {
+    display: block;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    color: var(--accent);
+  }
+  #data-quality .dq-dims ul { list-style: none; padding: 0; margin: 0; }
+  #data-quality .dq-dims > li:first-child > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 20px;
+  }
+  #data-quality .dq-dims > li:first-child > ul > li {
+    background: var(--bg-alt);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin: 0;
+  }
+  #data-quality .dq-dims > li:first-child > ul > li > strong {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  #data-quality .dq-dims li:not(:has(ul)) {
+    position: relative;
+    padding-left: 18px;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  #data-quality .dq-dims li:not(:has(ul))::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-light);
+  }
+  #data-quality .dq-note {
+    background: #FFFFFF;
+    border-left: 4px solid var(--accent-light);
+    border-radius: 0 8px 8px 0;
+    padding: 18px 22px;
+    font-size: 16px;
+    color: var(--ink-soft);
+    margin: 0 0 32px;
+  }
+
+  /* ===== SUSTAINABILITY ===== */
+  #technical-analysis .sus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+    margin: 24px 0 0;
+  }
+  #technical-analysis .sus-card {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 30px 32px;
+  }
+  #technical-analysis .sus-card.sus-wide {
+    grid-column: 1 / -1;
+    background: var(--bg-alt);
+  }
+  #technical-analysis .sus-card h4 { margin: 0 0 14px; font-size: 20px; color: var(--accent); }
+  #technical-analysis .sus-card p { font-size: 16.5px; line-height: 1.7; margin-bottom: 12px; }
+  #technical-analysis .sus-card ol { list-style: none; counter-reset: sus; padding: 0; margin: 0; }
+  #technical-analysis .sus-card ol li {
+    counter-increment: sus;
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: 16px;
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+  #technical-analysis .sus-card ol li::before {
+    content: counter(sus);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ===== SHARED: LEGAL / ETHICAL / TECHNICAL ===== */
+  .doc-text .principle-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 18px;
+  }
+  .doc-text .principle-list > li {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.7;
+  }
+  .doc-text .principle-list > li:has(ol) { grid-column: 1 / -1; }
+  .doc-text .principle-list > li > strong:first-child {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .doc-text .principle-list ol { margin: 12px 0 0; padding-left: 22px; }
+  .doc-text .principle-list ol li { font-size: 16px; margin-bottom: 8px; }
+
+  .doc-text .chip-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .doc-text .chip-list li {
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .doc-text .callout {
+    background: var(--bg-alt);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 22px 26px;
+    font-size: 17.5px;
+  }
+
+  .doc-text .quote-block {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--ink);
+    border-left: 4px solid var(--accent-light);
+    padding: 4px 0 4px 28px;
+    margin: 0 0 36px;
+  }
+
+  .doc-text .footnote {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+
+  /* ===== TECHNICAL ANALYSIS ===== */
+  #technical-analysis .pipeline {
+    list-style: none;
+    counter-reset: step;
+    padding: 0;
+    margin: 8px 0 36px;
+  }
+  #technical-analysis .pipeline > li {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 32px 64px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  #technical-analysis .pipeline > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+  }
+  #technical-analysis .pipeline > li::after {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: var(--line);
+  }
+  #technical-analysis .pipeline > li:last-child::after { display: none; }
+  #technical-analysis .pipeline li ul { margin: 12px 0 0; padding-left: 22px; }
+  #technical-analysis .pipeline li ul li { font-size: 16px; margin-bottom: 6px; }
+
+  #technical-analysis pre {
+    background: #F4F4F4;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+
+  #technical-analysis .entity-flow {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 28px;
+  }
+  #technical-analysis .entity-flow > li {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  #technical-analysis .entity-flow > li > strong:first-child {
+    display: block;
+    font-size: 19px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  #technical-analysis .entity-flow > li:not(:last-child)::after {
+    content: "\2192";
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  @media (max-width: 700px) {
+    #technical-analysis .entity-flow > li:not(:last-child)::after {
+      content: "\2193";
+      right: auto;
+      left: 50%;
+      top: auto;
+      bottom: -26px;
+      transform: translateX(-50%);
+    }
+  }
+
+  #technical-analysis .fair-grid {
+    list-style: none;
+    counter-reset: fair;
+    padding: 0;
+    margin: 0 0 36px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 20px;
+  }
+  #technical-analysis .fair-grid > li {
+    counter-increment: fair;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px 28px;
+    margin: 0;
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+  #technical-analysis .fair-grid > li::before {
+    content: counter(fair, decimal-leading-zero);
+    display: block;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  #technical-analysis .star-ladder {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  #technical-analysis .star-ladder > li {
+    background: var(--bg-alt);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 0;
+    font-size: 17px;
+  }
+  #technical-analysis .star-ladder > li:nth-child(1) { max-width: 55%; }
+  #technical-analysis .star-ladder > li:nth-child(2) { max-width: 65%; }
+  #technical-analysis .star-ladder > li:nth-child(3) { max-width: 75%; }
+  #technical-analysis .star-ladder > li:nth-child(4) { max-width: 88%; }
+  #technical-analysis .star-ladder > li:nth-child(5) { max-width: 100%; }
+
+  /* ===== BIBLIOGRAPHY ===== */
+  #bibliography .bib-list { list-style: none; counter-reset: bib; padding: 0; margin: 0 0 32px; }
+  #bibliography .bib-list > li {
+    counter-increment: bib;
+    position: relative;
+    padding-left: 56px;
+    margin-bottom: 14px;
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+  #bibliography .bib-list > li::before {
+    content: "[" counter(bib) "]";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 15px;
+  }
+
+  /* ===== FOOTER DISCLAIMER ===== */
+  footer .footer-disclaimer {
+    margin: 24px 0 0;
+    font-size: 13px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">SIN PROJECT</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Intro</a></li>
+      <li><a href="#scenario">Scenario</a></li>
+      <li><a href="#datasets">Datasets</a></li>
+      <li><a href="#data-quality">Data Quality</a></li>
+      <li><a href="#legal-analysis">Legal</a></li>
+      <li><a href="#ethical-analysis">Ethics</a></li>
+      <li><a href="#technical-analysis">Technical</a></li>
+      <li><a href="#visualizations">Visualizations</a></li>
+      <li class="nav-doc-dropdown">
+        <button type="button" class="nav-doc-trigger">
+          Index
+          <svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg>
+        </button>
+        <div class="nav-doc-panel">
+          <ul class="nav-doc-panel-list">
+            <li><button type="button" data-target="#hero">Introduction</button></li>
+            <li><button type="button" data-target="#scenario">Scenario</button></li>
+            <li><button type="button" data-target="#datasets">Datasets</button></li>
+            <li><button type="button" data-target="#data-quality">Data Quality</button></li>
+            <li><button type="button" data-target="#legal-analysis">Legal Analysis</button></li>
+            <li><button type="button" data-target="#ethical-analysis">Ethical Analysis</button></li>
+            <li><button type="button" data-target="#technical-analysis">Technical Analysis</button></li>
+            <li><button type="button" data-target="#rdf-serialization">RDF Serialization</button></li>
+            <li><button type="button" data-target="#fair-principles">FAIR & 5-Star LOD</button></li>
+            <li><button type="button" data-target="#sustainability">Sustainability</button></li>
+            <li><button type="button" data-target="#visualizations">Visualizations & Conclusions</button></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO / INTRODUCTION -->
+<section id="hero">
+  <div class="wrap">
+    <div class="section-label">OPEN ACCESS AND DIGITAL ETHICS PROJECT</div>
+    <h1>Introduction</h1>
+    <p class="hero-lede">
+      The SIN PROJECT is an open-data research aimed at analyzing public financial investments and their administrative execution in the Italian environmental remediation policies. Specifically, the study focuses on the Sites of national interest (SIN, <em>Siti di interesse nazionale</em>) to evaluate whether statal resources are effectively allocated to reduce contamination in the areas posing as the highest ecological and health risk in the country.
+    </p>
+
+    <div class="doc-text">
+      <p>The project answers two research questions:</p>
+    </div>
+
+    <div class="rqs">
+      <a href="#rq1-section" class="rq-card">
+        <div class="rq-num">RQ1 / Allocation <span class="rq-jump">→ Go to chart</span></div>
+        <div class="rq-text">1. RQ1, Allocation. Where are most of the funds directed? Are they more focused on the local projects or does the national interest result in larger budgets?</div>
+      </a>
+      <a href="#rq2-section" class="rq-card">
+        <div class="rq-num">RQ2 / Execution <span class="rq-jump">→ Go to chart</span></div>
+        <div class="rq-text">2. RQ2, Administrative efficiency. How are financial resources handled? Are the projects actually executed?</div>
+      </a>
+    </div>
+
+    <div class="doc-text" style="margin-top: 40px;">
+      <p>
+        To address these issues, the research revolves around a geographical and temporal data mashup between <em>Open Coesione</em>'s repository of public investment and the <em>MASE</em> (Ministry of Environment and Energy Security) Sites of National Interest's registry. This integrated set allows to analyze public spending, its geographical distribution and its administrative execution confronting priority national sites and local interventions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIO -->
+<section id="scenario" class="alt-bg">
+  <div class="wrap">
+    <div class="section-label">Section 02</div>
+    <h2>Scenario</h2>
+
+    <div class="scenario-grid">
+      <div class="doc-text">
+        <p>
+          Sites of national interest (SIN) are contaminated areas, both land and marine, officially classified as dangerous by the Italian government. This legal classification was first introduced by Ministerial decree 22/1997 (and 471/99) before receiving formal codification under Legislative Decree No. 152/2006 (<em>Testo Unico Ambientale</em>), which defined them in Article 252(1) as:
+        </p>
+
+        <div class="quote">
+          «Identifiable in relation to the site's characteristics, to the quality and danger of the polluting elements, to the evaluation on their environmental impact on nature, health and on the cultural and natural heritage.»
+          <div class="quote-attr">(Article 252(1) of Legislative Decree No. 152/2006)</div>
+        </div>
+
+        <p>
+          Currently the national catalogue consists of 42 SIN perimeters and, according to Article 252(2)(2-bis), they are designated as such based on specific criteria including: industrial areas, dismissed or in activity, areas for asbestos extraction, commercial ports, former mines, illegal landfills and sites where the pollution exceeds risk threshold (CSR, <em> Concentrazione Soglia di Rischio.</em>).
+        </p>
+
+        <p>
+          Despite their legal status as national priority urgencies, the SIN remediation project are often affected by systemic delays and administrative stagnation. The Italian Court of Auditors (Corte dei Conti) explicitly denounced their bureaucratic inefficiency in their deliberation:
+        </p>
+
+        <div class="quote">
+          «In consideration of the above, it must be noted that overall, approximately 35,000 sites across the national territory are subject to remediation procedures; of these, roughly 16,000 remain currently active. However, more than half of these active proceedings (56%) are still stuck in the very first phase, that of procedure initiation.» (trad. «In considerazione di quanto precede non si può non premettere che complessivamente i siti interessati da procedimenti di bonifica a livello nazionale sono circa 35mila; di questi circa 16mila sono tuttora attivi. Tuttavia, più della metà dei procedimenti attivi (56%) si trova nella prima fase, quella relativa alla attivazione del procedimento;»)
+          <div class="quote-attr">(Deliberation 23 september 2024, n. 87/2024/G)</div>
+        </div>
+
+        <p>
+          In this context an open-data research could help to monitor financial distribution and administrative decision-making, holding public institutions accountable for their environmental policies.
+        </p>
+      </div>
+
+      <div class="stat-column">
+        <div class="stat-item">
+          <div class="stat-num">42</div>
+          <div class="stat-label">SIN perimeters in the national catalogue</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">1248</div>
+          <div class="stat-label">Remediation projects across the national territory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DATASETS -->
+<section id="datasets">
+  <div class="wrap">
+    <div class="section-label">Section 03</div>
+    <h2>Datasets</h2>
+    <p class="section-intro">
+      To observe public spending efficiency in national environmental priorities, the project processes two primary datasets, generating one integrated (SINEconomy_merged.csv) and two summary subsets for data exploration and visualization.
+    </p>
+
+    <div class="doc-text">
+      <h3>Source Datasets</h3>
+
+      <div class="ds-card">
+      <h4>Open Coesione Project Dataset</h4>
+      <p><strong>Source:</strong> Open Coesione. It is an initiative from the Department of cohesion policies to promote open government and transparent data access revolving around public resources' management.</p>
+      <p><strong>Description:</strong> A large collection of all the projects financed to decontaminate polluted sites, covering a 20 year time period (1999-2025). It includes financial allocations, actual expenses, execution stages, with planned and actual timeline dates. It maps SINs, SIR (Sites of regional interest), PRB (Regional plans of remediation).</p>
+      <p><strong>Format and license:</strong> Formatted in CSV and published under Creative Commons Attribution license (CC BY 4.0).</p>
+      <p><strong>Metadata quality:</strong> <strong>High</strong>. It is accompanied with an .xls detailed metadata file describing all header information. The main corpus includes:</p>
+      <ul>
+        <li>A standard and unique project code (CUP, Codice Unico Progetto) linked to a local project ID and a reference URL;</li>
+        <li>Last update dates (ensuring sustainability and transparence);</li>
+        <li>Granular information about the region, province, municipality each paired with official ISTAT codes;</li>
+        <li>Procedural status indicators and actual execution dates;</li>
+        <li>Identifiers of programming authorities but restricted to legal entities, excluding natural persons as it is required by privacy regulations.</li>
+      </ul>
+      </div>
+
+      <div class="ds-card">
+      <h4>National sites of interest (SIN)</h4>
+      <p><strong>Source:</strong> Ministry of Environment and Energy Security (MASE)</p>
+      <p><strong>Description:</strong> The official registry of the 42 Sites of National Interest, as established by the Legislative Decree No. 152/2006.</p>
+      <p><strong>License:</strong> Published as an HTML web-page, then manually serialized in CSV format. It is distributed under a Creative Commons Attribution license (CC BY 4.0).</p>
+      <p><strong>Metadata quality:</strong> <strong>Medium</strong>. It includes:</p>
+      <ul>
+        <li>Site denominations, with a unique ID, associated with the corresponding region;</li>
+        <li>The legislation references for their inclusion in the list;</li>
+        <li>Spatial surface extension, both land and marine perimeter, with decree references.</li>
+      </ul>
+      </div>
+
+      <p>
+        The sets used, and in particular OpenCoesione's collection, represent fully the "high-value datasets" in the environmental thematic category, as defined in the Article 13 of PSI Directive 2019/1024. The re-usage of this data offers important benefits for society and for public policies transparency enabling to observe how the Government is addressing its major environmental hazards.
+      </p>
+
+      <h3>Joined datasets</h3>
+
+      <h4>Main integrated set.</h4>
+      <ul class="ds-subsets">
+        <li><strong>SINEconomy_merged.</strong> Integrated SIN and Economy/Status Dataset
+          <ul>
+            <li><strong>Content:</strong> Merged through geographical denomination matching and filtered according to SINs legislative reference date; this dataset combines financial allocation, actual payments, starting dates and tags each project with a classification attribute INSIDE_SIN or OUTSIDE_SIN.</li>
+            <li><strong>License:</strong> CC-BY 4.0.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h4>Subsets for data visualization</h4>
+      <p>To explore the resulting dataset and to facilitate graphical representation two smaller aggregated dataset were computed, deriving directly from the primary one.</p>
+      <ul class="ds-subsets">
+        <li><strong>Sin_status_summary.</strong>
+          <ul>
+            <li><strong>Content:</strong> A synthetic table, divided by macro-category (INSIDE or OUTSIDE sin) to compare the fundings given and the percentage of money spent, serving as a baseline to measure projects status.</li>
+            <li><strong>License:</strong> CC-BY 4.0.</li>
+          </ul>
+        </li>
+        <li><strong>SIN_by_region</strong>
+          <ul>
+            <li><strong>Content:</strong> An aggregated set, based on regions (both INSIDE and OUTSIDE sin) collecting project counts, allocated funds and mean spending percentages.</li>
+            <li><strong>License:</strong> CC-BY 4.0</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DATA QUALITY -->
+<section id="data-quality" class="alt-bg">
+  <div class="wrap">
+    <div class="section-label">Section 04</div>
+    <h2>Data quality</h2>
+    <p class="section-intro">
+      En evaluation of the data guiding this research is fundamental in order to guarantee a level of reliability for this research. </p>
+    <p class="doc-text"> In particular, following the Open data Goldbook, the source datasets will be checked across three core quality dimensions: Content Quality (Completeness, Cleanliness, Accuracy), Timeliness and Consistency.
+    </p>
+
+    <div class="doc-text">
+      <h3>Open Coesione</h3>
+      <ol class="dq-dims">
+        <li><strong>Content quality.</strong>
+          <ul>
+            <li><strong>Completeness:</strong>
+              <ul>
+                <li>It includes an explicit header row describing data attributes;</li>
+                <li>The header row has a dedicated metadata reference file detailing their meaning, the data types, and the value keys;</li>
+                <li>The last updates are recorded in a dedicated column in the set;</li>
+                <li>The purpose of the publication are stated in the set website.</li>
+              </ul>
+            </li>
+            <li><strong>Cleanliness:</strong>
+              <ul>
+                <li>It contains missing values in specific fields, specifically in the project execution dates (prompting the decision to not focus on timestamps to track progress);</li>
+                <li>It complies with privacy regulation: it is free of sensitive or personal data;</li>
+                <li>No double entries and no apparent structural anomalies.</li>
+              </ul>
+            </li>
+            <li><strong>Accuracy:</strong>
+              <ul>
+                <li>Every region, province, municipality, coder, theme, is mapped with the ISTAT corresponding code (assuring unique and universal identifiers)</li>
+                <li>The amount of data offered required a level of aggregation to geographically match the SIN set, to calculate the difference between allocated funds and actual expenses. This is however a necessity for this specific analysis and should not be implied as a general evaluation on the set's the accuracy level.</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Timeliness.</strong>
+          <ul>
+            <li>The data contains explicit references to its last version;</li>
+            <li>It covers a 20 years' time span.</li>
+          </ul>
+        </li>
+        <li><strong>Consistency</strong>
+          <ul>
+            <li>As previously stated, the identification code are using the ISTAT (National Institute of Statistics), ensuring compatibility with other possible studies.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h3>MASE SIN CATALOGUE</h3>
+      <p class="dq-note"><em>Methodological note: the source SIN registry was distributed a web page, therefore to make the data computable, a structured csv file was manually curated. While the metadata is efficient, the unavailability of a machine-readable and downloadable CSV file is a limit in the data accessibility and open reusability.</em></p>
+      <ol class="dq-dims">
+        <li><strong>Content quality</strong>
+          <ul>
+            <li><strong>Completeness:</strong>
+              <ul>
+                <li>It includes an explicit and clear header row;</li>
+                <li>Given the small amount of areas, the set covers all 42 national perimeters;</li>
+                <li>The last update is not explicated but the legislation references are dated, offering a temporal anchor;</li>
+                <li>References to the legislation both for the inclusion of the site in the catalog and for its specific area of perimeter are included</li>
+              </ul>
+            </li>
+            <li><strong>Cleanliness:</strong>
+              <ul>
+                <li>The only empty information are related to the perimeter of the "Vasta area di Giugliano". And, where not present, the marine extension defaults to 0;</li>
+                <li>There is no sensitive or personal data;</li>
+                <li>No wrong values or double entries.</li>
+              </ul>
+            </li>
+            <li><strong>Accuracy:</strong>
+              <ul>
+                <li>The data is accurate and legally grounded</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><strong>Timeliness.</strong>
+          <ul>
+            <li>While is not stated the last update, this type of catalogue needs to be modified only with new legislations or ministerial decrees, so it can be concluded it is up to date.</li>
+          </ul>
+        </li>
+        <li><strong>Consistency</strong>
+          <ul>
+            <li>No id is associated with the sites, but their denomination are specific and unique for the areas they represent.</li>
+          </ul>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL ANALYSIS -->
+<section id="legal-analysis">
+  <div class="wrap">
+    <div class="section-label">Section 05</div>
+    <h2>LEGAL ANALYSIS</h2>
+    <p class="section-intro">
+      To evaluate the legal compliance of the source datasets and of the integrated ones, this study relies mainly on three references:
+    </p>
+
+    <div class="doc-text">
+      <ul class="principle-list">
+        <li>GDPR Regulation (EU) 2016/679, Regulation (EU) 2018/1807, Directive 2002/58/EC; for privacy issues and personal data protection.</li>
+        <li>Directive (EU) 2019/1024; regulating open data and reuse in the public section information.</li>
+        <li>DIRECTIVE (EU) 2019/790; on copyright and related rights in the digital space.</li>
+      </ul>
+
+      <h3>Privacy and personal Data (GDPR)</h3>
+      <p>Both source sets consist of non-personal data:</p>
+      <ul class="principle-list">
+        <li>the Open Coesione one collects information on public projects economical allocations and administrative stages;</li>
+        <li>the MASE SIN one is an official public catalog describing territorial perimeters and their legislative references.</li>
+      </ul>
+      <p>
+        Consequently, the information does not contain personal identifiers or sensitive data and it cannot be de-anonymized even if combined with external data. The only identifier present relates to the designated programming subjects (SOGGETTO_PROGRAMMATORE), which is declared only when referring to legal entities and not natural persons and, moreover, is not included in the joined dataset.
+      </p>
+
+      <h3>License compatibility and property rights (DIRECTIVE 2019/790)</h3>
+      <p>Both source datasets are published under standard, unrestrictive open licenses:</p>
+      <ul class="chip-list">
+        <li>Open Coesione Dataset: CC-BY 4.0</li>
+        <li>MASE (Ministry of Environment and energetic security): CC-BY 4.0</li>
+      </ul>
+      <p>
+        Therefore, the derived joined datasets are released under CC-BY 4.0, permitting free reproduction, adaptation and commercial or non-commercial re-use with the mandatory source attribution.
+      </p>
+
+      <h3>Open data directive and high-value datasets (Directive (EU) 2019/1024)</h3>
+      <p>
+        The processed databases fall under the legislation of PSI 2019/1024/EU and, more specifically, in the Article 13's definition of thematic categories of high values datasets: Earth observation and environment.
+      </p>
+      <p>
+        According to the directive, when a public body is in possession of this type of valuable information is mandatory to make them available free of charge, under standard open licenses and machine readable. (Article 14)
+      </p>
+      <p class="callout">
+        The sets being evaluated fulfill fully the request for openness and availability but it is to be noted that while Open Coesione offers a CSV (machine-readable) download of its data, the registry of SIN (from MASE) is an HTML page, making it public but not accessible for digital computing.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ETHICAL ANALYSIS -->
+<section id="ethical-analysis" class="alt-bg">
+  <div class="wrap">
+    <div class="section-label">Section 06</div>
+    <h2>ETHICAL ANALYSIS</h2>
+    <p class="section-intro">
+      To guarantee a rigorous ethical evaluation the study is based on the Data Ethics Principles.
+    </p>
+
+    <div class="doc-text">
+      <h3>THE HUMAN BEING AT THE CENTER</h3>
+      <ul class="principle-list">
+        <li><strong>Civic motivation:</strong> the decision to focus on decontamination policies stems from the necessity to observe how public institutions address severe environmental and public health hazards affecting citizens, particularly local communities who in the near proximities.</li>
+        <li><strong>Reducing access barriers:</strong> the data, previously inserted in a large and complex corpora is not really accessible to non-specialized readers. Simply making data open does not guarantee genuine accessibility unless the information is cleaned, processed and visually narrated. By computing and exploring the initial information, the study aims to convert raw public records into a tool for civil monitoring.</li>
+      </ul>
+
+      <h3>DATA CONTROL and TRANSPARENCY</h3>
+      <ul class="principle-list">
+        <li><strong>Openness and reproducibility:</strong>
+          <ol type="a">
+            <li>The source materials are cited explicitly and are easily downloadable;</li>
+            <li>The research pipeline is explained and hosted on GitHub, comprehensive of its KNIME workflow and all the derived datasets;</li>
+            <li>The project is documented and the final results are open, reusable and verifiable;</li>
+            <li>The final integrated dataset is serialized in 5-star linked open data (LOD) using RDF standard.</li>
+          </ol>
+        </li>
+        <li><strong>Minimal data distortion:</strong> the normalization of data is explained in said documentation and was kept as minimal as possible, to strictly reduce distortion or noise in the final results.</li>
+        <li><strong>Temporal integrity:</strong> remediation projects were merged with SIN perimeters exclusively when the start date occurred after the official designation of the site. This temporal filter prevents retroactive biases and ensured the evaluation is observing solely national policy performance and it's not misattributing pre-existing local projects.</li>
+        <li><strong>Objective results:</strong> the findings are not exaggerated, the project just looks for patterns derived from verifiable, objective data: public financial allocation and official legislation.</li>
+      </ul>
+
+      <p>
+        Moreover, utilizing data collecting geographical and economical information avoids potential de-anonymization or privacy violation while remaining human-centric.
+      </p>
+
+      <h3>ACCOUNTABILITY</h3>
+      <ul class="principle-list">
+        <li><strong>Primary sources:</strong> the source datasets explicit institutional accountability. While OpenCoesione identifies programming authorities and links each project with legal denomination and official IDs, the SIN registry references thoroughly the legislation establishing site perimeters.</li>
+        <li><strong>Derived set:</strong> in the case of this project, full academic responsibility is guaranteed through this documentation, open licensing, complete author attribution and contact details.</li>
+      </ul>
+
+      <h3>EQUALITY</h3>
+      <p class="quote-block">
+        While pollution is one of the main issues of our century, it is clear that it does not affect all populations equally. Sites of national interest (SIN), including illegal landfills, dismissed industries and former extraction mines, affect the local communities living around them. Air, soil and water contamination raise disease incidence and lower the quality of life compared to national averages. *
+      </p>
+      <p>
+        This project is aware of the unequal exposure to pollution that characterises the territories under study. Its aim is to make that inequality visible through public data.
+      </p>
+      <p>
+        The study not only avoids biases but has in mind especially the people who are currently being failed by the state and its organizations.
+      </p>
+      
+      <p class="footnote">
+        <small>*Pursuant to Article 252(2) of Legislative Decree No. 152/2006, the official classification of a territory as a Site of National Interest requires meeting specific criteria regarding specifically increased health risks to local population. «c) il rischio sanitario ed ambientale che deriva dal rilevato superamento delle concentrazioni soglia di rischio deve risultare particolarmente elevato in ragione della densità della popolazione o dell'estensione dell'area interessata;»</small>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNICAL ANALYSIS -->
+<section id="technical-analysis">
+  <div class="wrap">
+    <div class="section-label">Section 07</div>
+    <h2>TECHNICAL ANALYSIS</h2>
+    <p class="section-intro">
+      To process, clean, and integrate the primary data sources, the research implemented a pipeline using KNIME analytics platform. The workflow processes raw administrative records into structured, integrated dataset through a series of stages.
+    </p>
+
+    <div class="doc-text">
+      <h3>Data cleaning and sets joining</h3>
+      <p>To overcome the limitations identified in the quality assessment, the data was normalized and cleaned using KNIME.</p>
+
+      <h4>Pipeline for Open Coesione</h4>
+      <ol class="pipeline">
+        <li>
+          <strong>Column filter.</strong> The dataset was full of information, the columns were reduced for the purposes of this study. Unique identifiers were left, even if not specifically necessary for the computation, to offer a larger picture of the phenomena and leave space for future potential exploration of data.<br>
+          The selected columns are:
+          <ul>
+            <li><code>CUP</code>, <code>COD_LOCALE_PROGETTO</code>: internal and standard IDs</li>
+            <li>Financial information
+              <ul>
+                <li><code>OC_FINANZ_TOT_PUB_NETTO</code>: total public financing</li>
+                <li><code>TOT_PAGAMENTI</code>: actual expenses made</li>
+              </ul>
+            </li>
+            <li><code>OC_DATA_INIZIO_PROGETTO</code>: the date the project was iniated</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Row filter.</strong> The set included also project related to culture, tourism, social inclusion, which could have skewed the final result. The data was filtered using the column <code>OC_TEMA_SINTETICO</code> isolating the values retained only under the category "Ambiente".
+        </li>
+        <li>
+          <strong>Temporal information extraction.</strong> Raw string date attributed (<code>OC_DATA_INIZIO_PROGETTO</code>) were parsed into dates formats (<code>yyyy-MM-dd</code>). A date extraction was then executed with the expression node (<code>extract_year($["OC_DATA_INIZIO_PROGETTO"])</code> to isolate the starting year into a standalone numberical value (<code>STARTIN_YEAR</code>). This passage was fundamental to match the project starting after the SIN inclusion in the catalog.
+        </li>
+        <li>
+          <strong>Computation of the financial data.</strong> With the expression node a new column was computed: the spending percentage [<code>($["TOT_PAGAMENTI"] / $["OC_FINANZ_TOT_PUB_NETTO"]) * 100</code>]. This allows to have a reliable base for the state of the work and to evaluate the efficiency of funding handling.
+        </li>
+        <li>
+          <strong>Data normalization and filtering.</strong> The spending percentage column was normalized in a value ranging from 0 to 100, avoiding unusual percentages and potential inconsistent data in the set, while the municipality name were converted to upper case to match the ones in the SIN file. The NaN in the <code>STARTING_YEAR</code> were excluded.
+        </li>
+      </ol>
+      <p><em>This first set was saved. Is available here.</em></p>
+
+      <h4>Pipeline for SIN dataset</h4>
+      <p>The HTML page was manually transcribed in an Excel sheet then downloaded as a CSV.</p>
+      <ul>
+        <li>If the same area extended in two different regions, the id was kept the same but splitted in two lines, one per each region;</li>
+        <li>The original set contained only regions but, to guarantee a higher level of granularity, the corresponding municipality were added.</li>
+      </ul>
+      <ol class="pipeline">
+        <li><strong>Data exploration.</strong> To serve context in the final result narration the information about extension were computed and grouped by region to monitor the sites' national distribution.</li>
+        <li><strong>Column filter.</strong> To eliminate the information about extension and its legislation.</li>
+        <li><strong>String manipulation.</strong> To extract the year the area became of national interest from the corresponding law (<code>toInt(regexReplace($Riferimento normativo di individuazione$, ".*\\/(\\d{4}).*", "$1")</code>)</li>
+      </ol>
+      <p><em>The dataset is available here.</em></p>
+
+      <h4>Merging pipeline - geographical and temporal joining</h4>
+      <p>The merge is based on the sites denomination and is temporarily.</p>
+      <ol class="pipeline">
+        <li><strong>Joiner.</strong> The two set were then merged using the municipality denomination.</li>
+        <li>
+          <strong>Expression.</strong> A new column was created using the expression node, marking the project with the label INSIDE_SIN, OUTSIDE_SIN<br>
+          <code>if(length(($["Denominazione Sito"])) &gt; 0, "INSIDE_SIN", "OUTSIDE_SIN")*</code><br>
+          <small>*Site denomination is a column in the SIN file, so if the value is 0 it means the area is not included in the catalog</small>
+        </li>
+        <li>
+          <strong>Rule based row filter.</strong> To prevent retroactive misclassification, a temporal rule was applied:
+          <pre><code>$OC_DATA_INIZIO_PROGETTO$ >= $Year_of_institution$ => TRUE
+$SIN_STATUS$ = "OUTSIDE_SIN" => TRUE
+TRUE => FALSE</code></pre>
+          Project initiate on or after the official legislation year were tagged INSIDE_SIN while preexisting intervention were classified as OUTSIDE.
+        </li>
+      </ol>
+      <p>
+        The final dataset was saved and, using <code>GroupBy</code> nodes two synthetic summary csv files (sin_status_summary and SIN_by_region) to support exploration of data and visualization.
+      </p>
+
+      <h3 id="rdf-serialization">7.2. RDF SERIALIZATION</h3>
+      <p>
+        To ensure semantic interoperability, the integrated dataset and its catalog metadata were serialized in two Turtle (.ttl) files with a python script (available on the GitHub page).
+      </p>
+
+      <h4>Metadata modeling</h4>
+      <p>
+        The metadata was mapped and serialized in triples (subject-predicate-object) following the standard of DCAT-AP_IT, a data catalogue vocabulary to describe public sector datasets in Italy.
+      </p>
+      <p>The ontology structures three core entities:</p>
+      <ul class="entity-flow">
+        <li><strong>Catalog:</strong> referring to the whole collection of datasets;</li>
+        <li><strong>Dataset:</strong> the collection of data curated and computed, and available for download in one or more formats;</li>
+        <li><strong>Distribution:</strong> the specific realization of the set.</li>
+      </ul>
+      <p>Each one is associated with descriptive mandatory properties.</p>
+      <p>Additional ontologies were used to enrich the semantic description of the set:</p>
+      <ul class="principle-list">
+        <li><strong>DCAT</strong> (the international version) used to map main classes across both vocabularies;</li>
+        <li><strong>PROV:</strong> to describe data provenance <code>prov:wasDerivedFrom</code></li>
+        <li><strong>CC:</strong> concerning legal rights and copyright permissions</li>
+        <li><strong>RDF/RDFS:</strong> as property values type, label, and connecting entities</li>
+        <li><strong>DCT</strong> (Dublin Core terms) and <strong>FOAF:</strong> as more general ontologies to describe general metadata (<code>dct:title</code>, <code>dct:description</code>, <code>foaf:Agent</code>).</li>
+      </ul>
+
+      <h4>Data</h4>
+      <p>The main dataset was also serialized in an RDF format, using controlled vocabularies for most of the properties and one original one for the categories that didn't have any correspondence.</p>
+      <ul class="principle-list">
+        <li><strong>CLV:</strong> Italian Core Location Vocabulary, specifically created to address physical locations.
+          <ol type="a">
+            <li>hasCity</li>
+            <li>hasProvince</li>
+            <li>hasRegion</li>
+          </ol>
+        </li>
+        <li><strong>PROJECT-AP_IT:</strong> an ontology for Italian public project
+          <ol type="a">
+            <li>Project:PublicInvestmentProject</li>
+          </ol>
+        </li>
+        <li><strong>EX_ONT:</strong> external ontology used as a placeholder URI for custom categories</li>
+        <li><strong>SCHEMA:</strong> large general ontology, used for the property startDate</li>
+        <li><strong>WIKIDATA:</strong> used to map all Italian regions and for the property <code>https://www.wikidata.org/wiki/Q5164914</code> (contaminated land) linked to all the INSIDE_SIN items. This grants a level of semantic enrichment specifically on the main themes of the project (geographical analysis on the polluted areas).</li>
+      </ul>
+
+      <h3 id="fair-principles">FAIR PRINCIPLES and 5-Stars linked open data compliance</h3>
+      <p>
+        To demonstrate full alignment with open data requirement and criteria, the integrated set was evaluated following the FAIR data principles and Tim Barners-Lee's 5-Star Linked open data
+      </p>
+
+      <h4>FAIR DATA PRINCIPLES</h4>
+      <ol class="fair-grid">
+        <li><strong>Findable:</strong> the catalog, dataset and distributions are described with a national DCAT-AT_IT standard metadata vocabulary and are assigned persistent URIS.</li>
+        <li><strong>Accessible:</strong> All data sets and RDF metadata files (.csv and .ttl) are accessible in a public GitHub repository</li>
+        <li><strong>Interoperable:</strong> the framework relies on controlled vocabularies and is enriched with external knowledge graphs (Wikidata).</li>
+        <li><strong>Reusable:</strong> Available under Creative Commons attribution 4.0, it is open and fully documented ensuring reproducibility and reusage.</li>
+      </ol>
+
+      <h4>5-Star Linked Open Data</h4>
+      <ul class="star-ladder">
+        <li>★ make your stuff available on the Web (whatever format) under an open license ✓</li>
+        <li>★★ make it available as structured data (e.g., Excel instead of image scan of a table) ✓</li>
+        <li>★★★ use non-proprietary formats (e.g., CSV instead of Excel) ✓</li>
+        <li>★★★★ use URIs to denote things, so that people can point at your stuff ✓</li>
+        <li>★★★★★ link your data to other data to provide context ✓</li>
+      </ul>
+
+      <h3 id="sustainability">SUSTAINABILITY</h3>
+      <p>
+        One of the main challenges of the digital space is long-term maintenance, therefore the project's architecture should have a structural rigor that considers sustainability over time.
+      </p>
+
+      <div class="sus-grid">
+      <div class="sus-card">
+      <h4>Sustainability of the sources</h4>
+      <ol>
+        <li><strong>Open Coesione:</strong> the dataset is updated regularly as public works progress, new financial updates are issued and administrative milestones are changed.</li>
+        <li><strong>MASE registry</strong> is less frequent, as changes depend directly on formal legislative revisions or ministerial decrees.</li>
+      </ol>
+      </div>
+
+      <div class="sus-card">
+      <h4>Sustainability of the workflow</h4>
+      <p>
+        Both the KNIME workflow and the RDF serialization script are automated, meaning the csv can be changed with the updated version and it will generate a new file equally computed, cleaned and normalized. The same can be said about the python scripts, which, as long as new properties are not added can automatically parse the new updated CSV.
+      </p>
+      </div>
+
+      <div class="sus-card">
+      <h4>Sustainability of URI</h4>
+      <p>
+        The CUP ids are immutable public identifiers and they are used as anchor in the URIs representing the project node.
+      </p>
+      <p>
+        The external links rely on stable knowledge bases, specifically Wikidata, and controlled vocabularies.
+      </p>
+      </div>
+
+      <div class="sus-card sus-wide">
+      <h4>Maintenance and future Reproducibility</h4>
+      <p>
+        While possible addition could be added to enrich the sets or to explore the data available, this study was developed for the Open Access and Digital Ethics course (a.y. 2025/2026) in the Digital Humanities and Digital Knowledge's master degree, and it is possible it will not be actively maintained or updated in the future.
+      </p>
+      <p>
+        However the project documentation, the available workflows allow for future researches to replicate the analysis with new data, extend with other sets and revive it if there is a renewed interest. This ensures some level of sustainability, even though not actively updated, the project remains reproducible and extensible.
+      </p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISUALIZATION AND CONCLUSIONS -->
+<section id="visualizations" class="alt-bg">
+  <div class="wrap">
+    <div class="section-label">Section 08</div>
+    <h2>VISUALIZATION and CONCLUSIONS</h2>
+    <p class="section-intro">
+      This visual analysis builds upon the integrated dataset (SINEconomy_merged) to answer the two research questions about funds allocation and administrative efficiency.
+    </p>
+
+    <div class="doc-text">
+      <h3>Exploration of data: general results and public financial support</h3>
+
+      <!-- CHART 1: Total public funds divided by region -->
+      <div class="chart-block" id="viz-container-2">
+        <div class="chart-header">
+          <div class="chart-title">Total public funds divided by region</div>
+          <div class="chart-subtitle">Distribution of total public investments in environmental remediation (1999–2025)</div>
+        </div>
+        <div class="chart-svg-wrap" id="chart-funds-pie"></div>
+        <div class="chart-caption">
+          This preliminary overview shows a heavy concentration of environmental remediation projects in Southern Italy, specifically Campania and Puglia hold the highest number of projects and followed by Calabria, Sicilia and Lazio. However, a larger number of projects does not correspond proportionately to a larger amount of funds. For instance, Lazio and Calabria received comparable funding to most other regions despite requiring a significantly higher number of individual projects.
+        </div>
+      </div>
+
+      <!-- CHART 2: Number of project per region -->
+      <div class="chart-block" id="viz-container-1">
+        <div class="chart-header">
+          <div class="chart-title">Number of project per region</div>
+          <div class="chart-subtitle">Project counts across Italian regions (top 10 & other regions)</div>
+        </div>
+        <div class="chart-svg-wrap" id="chart-projects-pie"></div>
+        <div class="chart-caption">
+          Main observations that can be gathered:
+          <ul>
+            <li><strong>Project distribution imbalance.</strong> The majority of the project are directed to a small percentage of regions.</li>
+            <li><strong>Funding concentration.</strong> Financial allocation are split in half: 50% of the total funds are directed to just two regions (Campania and Puglia) while the remaining is distributed among all the others.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>EXPLORATION of SIN dataset.</h3>
+      <h4>Surface extension (land and sea)</h4>
+
+      <!-- CHART 3: National Priority Sites (SIN) Surface Extension -->
+      <div class="chart-block" id="viz-container-3">
+        <div class="chart-header">
+          <div class="chart-title">National Priority Sites (SIN) Surface Extension</div>
+          <div class="chart-subtitle">Measured in hectares (ha) both sea and land</div>
+        </div>
+        <div class="chart-svg-wrap" id="chart-surface-donut"></div>
+        <div class="chart-caption">
+          Exploring the SIN registry allows to evaluate weather site extension corresponds to higher public funding allocations. Measuring surface area in hectares (of land and sea) reveals that more than half of the total national SIN surface is located in Sardegna.
+          <br><br>
+          The geographical distribution of contaminated areas is heavily skewed towards few specific regions.
+        </div>
+      </div>
+
+      <h3>Integrated findings and discussion of research questions</h3>
+
+      <!-- RQ1 DISCUSSION -->
+      <div id="rq1-section">
+        <h3><em>The first RQ</em>: Where are most of the funds directed?</h3>
+
+        <!-- CHART 4: Total Projects by SIN Location Status -->
+        <div class="chart-block" id="viz-container-projects-status">
+          <div class="chart-header">
+            <div class="chart-title">Total Projects by SIN Location Status</div>
+            <div class="chart-subtitle">Count across 1999–2025: INSIDE_SIN (122) vs OUTSIDE_SIN (1136)</div>
+          </div>
+          <div class="legend-box">
+            <span class="legend-item"><span class="legend-badge" style="background:var(--inside-color)"></span>INSIDE_SIN</span>
+            <span class="legend-item"><span class="legend-badge" style="background:var(--outside-color)"></span>OUTSIDE_SIN</span>
+          </div>
+          <div class="chart-svg-wrap" id="chart-status-bars"></div>
+          <div class="chart-caption">
+            The initial hypothesis assumed that the vast majority of public money was allocated to non-SIN remediation projects. Comparing solely the project count initially seemed to demonstrate a disparity, as non-SIN interventions outnumber the national one. However, it must be noted that the registry represents a small, selected subset, making a margin of numerical difference in project count expected.
+          </div>
+        </div>
+
+        <!-- CHART 5: INSIDE_SIN Projects per Region (Donut) -->
+        <div class="chart-block" id="viz-container-4">
+          <div class="chart-header">
+            <div class="chart-title"><code>INSIDE_SIN</code>project divided by region</div>
+          </div>
+          <div class="chart-svg-wrap" id="chart-inside-donut"></div>
+          <div class="chart-caption">
+            Furthermore, correlating project counts to the SIN surface revels a paradox: the distribution does not mirror the site extension chart. While Sardegna is without doubt the largest contaminated surface in Italy, project allocation are concentrated in Puglia and Campania, mirroring more the general project distribution chart. This suggest that physical extension is not one of the criteria followed when considering priority in environmental remediation policies.
+          </div>
+        </div>
+      </div>
+
+      <!-- RQ2 DISCUSSION -->
+      <div id="rq2-section">
+        <h3><em>The second RQ</em>: How is the money handled? Are the projects executed?</h3>
+        <p>
+          Focusing solely on the project number does not depict a full picture of resource distribution, requiring also an exploration of financial data: including both allocated funds and the spending percentage.
+        </p>
+        <p>Here two critical findings emerge:</p>
+
+        <ol>
+          <li>
+            <strong>The allocation paradox.</strong> When analyzing actual funding amounts, the capital dedicated to SIN projects (112) is comparable to that of the remaining 1136 non-SIN ones, as each group accounts for approximately 1.55 Billion in total allocated funds. This shows the disproportion between the two categories was only apparent, national priority project are not neglected in budget allocations, on the contrary, they receive significantly larger average budget.
+          </li>
+          <li>
+            <strong>Low spending execution.</strong> Observing the spending percentage, reveals a more interesting pattern. Based on the last updates of the dataset, tracking actual expenses provides a solid anchor to monitor the progression of the work. Here it becomes evident that most of the allocated money for SIN projects is not being spent, indicating these project remain trapped in execution loop and are administratively stalled.
+          </li>
+        </ol>
+
+        <!-- CHART 6: Money Given and Spent by SIN Status -->
+        <div class="chart-block" id="viz-container-money">
+          <div class="chart-header">
+            <div class="chart-title">Money Given and Spent by SIN Status</div>
+            <div class="chart-subtitle">Exact amounts in euro: Total public funds vs Actual expenses</div>
+          </div>
+          <div class="legend-box">
+            <span class="legend-item"><span class="legend-badge" style="background:var(--inside-color)"></span>INSIDE_SIN</span>
+            <span class="legend-item"><span class="legend-badge" style="background:var(--outside-color)"></span>OUTSIDE_SIN</span>
+          </div>
+          <div class="chart-svg-wrap" id="chart-money-grouped"></div>
+          <div class="chart-caption">
+            Confronto dei fondi stanziati e della spesa effettiva: mentre i fondi stanziati sono pressoché uguali (~1,55 Mld € per ciascuna categoria), la spesa effettiva nei siti SIN ammonta a soli 353,6 Milioni di euro rispetto agli 879,8 Milioni dei progetti non-SIN.
+          </div>
+        </div>
+
+        <!-- CHART 7: Average Spending Progress by Region and SIN Status -->
+        <div class="chart-block" id="viz-container-7">
+          <div class="chart-header">
+            <div class="chart-title">Average Spending Progress by Region and SIN Status</div>
+            <div class="chart-subtitle">Mean percentage of allocated funds actually spent</div>
+          </div>
+          <div class="legend-box">
+            <span class="legend-item"><span class="legend-badge" style="background:var(--inside-color)"></span>INSIDE_SIN</span>
+            <span class="legend-item"><span class="legend-badge" style="background:var(--outside-color)"></span>OUTSIDE_SIN</span>
+          </div>
+          <div class="chart-svg-wrap" id="chart-spending-hbars"></div>
+          <div class="chart-caption">
+            This pattern becomes even clearer if looked at regional level. The bar chart illustrating the mean percentage of actually spent funds (for INSIDE and OUTSIDE SIN) demonstrates that, on average, money is not spent at equal rated for national and local projects. The disparity is particularly significant for Puglia, Campania, Lazio and Veneto, which were also the regions with the highest number of project both in the general distribution and in the SIN one.
+          </div>
+        </div>
+
+        <p>
+          This results show clearly an administrative fallacy in the management of public fundings for remediation areas. Large funds are available and are officially allocated to most dangerous contaminated areas but it's not being spent, leaving most project stuck in the initial phases.
+        </p>
+
+        <p>
+          What can be hypothesized (leaving room for further exploration) is that the local administration of the project is more efficient because it does not require the same large scale process that national process demand to be approved and implemented. Consequently, the legal classification of SINs creates a paradox: priority areas were instituted so they would receive urgent care, yet precisely because they are places on that list, they are subjected to lengthy bureaucratic processes that slow down or ultimately stall the most important remediation projects.
+        </p>
+
+        <p>
+          This institutional inconsistency is reflected also in the findings of the Italian Court of Auditors (Corte dei Conti), which in its recent deliberation on the national remediation funds claimed:
+        </p>
+
+        <div class="quote">
+          «[...] Consequently, the investigation conducted here can only be partial, highlighting in particular the current structural lack of an organic framework that allows for the repair of widespread environmental damage within timeframes compatible with preventing its worsening effects. Furthermore, one cannot overlook a legislative deficiency connected to the failure to define ad hoc procedural workflows for the investigations to be conducted following requests for state intervention and for the issuance of environmental damage prevention or remediation orders.»
+          <div class="quote-attr">(n. 87/2024/G)</div>
+        </div>
+
+        <p>
+          In conclusion, while public resources exist on paper, the structural absence of suited and stable workflows prevents timely remediation, leaving health and environmental risks unresolved and failing to protect its population.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<!-- BIBLIOGRAPHY -->
+<section id="bibliography">
+  <div class="wrap">
+    <div class="section-label">Appendix</div>
+    <h2>Bibliography</h2>
+    <p class="section-intro">
+      Sources cited in this project. Where the text gives only a name or a number, that is all that is listed.
+    </p>
+
+    <div class="doc-text">
+      <h3>European legislation</h3>
+      <ol class="bib-list">
+        <li>GDPR Regulation (EU) 2016/679.</li>
+        <li>Regulation (EU) 2018/1807.</li>
+        <li>Directive 2002/58/EC.</li>
+        <li>Directive (EU) 2019/1024 on open data and the reuse of public sector information (PSI Directive), Articles 13 and 14.</li>
+        <li>Directive (EU) 2019/790 on copyright and related rights in the digital space.</li>
+      </ol>
+
+      <h3>Italian legislation and public acts</h3>
+      <ol class="bib-list">
+        <li>Legislative Decree No. 152/2006 (Testo Unico Ambientale), Articles 252(1) and 252(2), including 252(2-bis).</li>
+        <li>Ministerial decree 22/1997 and 471/99.</li>
+        <li>Corte dei Conti, deliberation of 23 September 2024, n. 87/2024/G.</li>
+      </ol>
+
+      <h3>Data sources</h3>
+      <ol class="bib-list">
+        <li>Open Coesione, initiative of the Department of cohesion policies. Project dataset in CSV, CC BY 4.0.</li>
+        <li>Ministry of Environment and Energy Security (MASE), registry of the 42 Sites of National Interest (SIN). Published as an HTML page, CC BY 4.0.</li>
+        <li>ISTAT (National Institute of Statistics), territorial codes.</li>
+      </ol>
+
+      <h3>Standards, guidelines and vocabularies</h3>
+      <ol class="bib-list">
+        <li>Open data Goldbook.</li>
+        <li>FAIR data principles.</li>
+        <li>Tim Berners-Lee, 5-Star Linked Open Data.</li>
+        <li>Data Ethics Principles.</li>
+        <li>DCAT-AP_IT, the Italian application profile of DCAT.</li>
+        <li>DCAT (international version).</li>
+        <li>PROV, for data provenance (prov:wasDerivedFrom).</li>
+        <li>CC vocabulary, for legal rights and copyright permissions.</li>
+        <li>RDF and RDFS.</li>
+        <li>DCT (Dublin Core Terms) and FOAF.</li>
+        <li>CLV (Italian Core Location Vocabulary).</li>
+        <li>PROJECT-AP_IT, ontology for Italian public projects.</li>
+        <li>SCHEMA, general ontology used for the property startDate.</li>
+        <li>Wikidata, <a href="https://www.wikidata.org/wiki/Q5164914" target="_blank" rel="noopener">https://www.wikidata.org/wiki/Q5164914</a>.</li>
+      </ol>
+
+      <h3>Tools and licences</h3>
+      <ol class="bib-list">
+        <li>KNIME Analytics Platform.</li>
+        <li>Creative Commons Attribution 4.0 (CC BY 4.0).</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="wrap">
+    <h3>SIN PROJECT</h3>
+    <p>
+      Open Access and Digital Ethics Project — Master's Degree in Digital Humanities and Digital Knowledge, Università di Bologna (a.y. 2025/2026).
+    </p>
+    <div class="footer-meta">
+      <div>Data Sources: Open Coesione & MASE — Released under CC-BY 4.0</div>
+    </div>
+    <p class="footer-disclaimer">Website developed with the assistance of Claude (Anthropic)</p>
+  </div>
+</footer>
+
+<!-- D3 SCRIPTS: NATIVE INTEGRATION -->
+<script>
+/* ============ COMMON HELPERS ============ */
+function createTooltip(container) {
+  return d3.select(container).append("div").attr("class", "d3-tooltip");
+}
+
+function euroFmt(v) {
+  return new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 }).format(v) + ' €';
+}
+
+function numFmt(v) {
+  return new Intl.NumberFormat('it-IT').format(v);
+}
+
+function observeScroll(el, callback) {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        callback();
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.15 });
+  obs.observe(el);
+}
+
+/* ============ 1. PROJECTS PER REGION (PIE) ============ */
+(function() {
+  const container = document.getElementById('chart-projects-pie');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const data = [
+    { region: 'CAMPANIA', value: 278, color: '#3b5998' },
+    { region: 'PUGLIA', value: 236, color: '#4c7a50' },
+    { region: 'CALABRIA', value: 175, color: '#5b9064' },
+    { region: 'SICILIA', value: 172, color: '#6bb955' },
+    { region: 'LAZIO', value: 109, color: '#7a96d1' },
+    { region: 'SARDEGNA', value: 64, color: '#e09853' },
+    { region: 'VENETO', value: 36, color: '#e5b36b' },
+    { region: 'UMBRIA', value: 32, color: '#689f9e' },
+    { region: 'TOSCANA', value: 32, color: '#e06f53' },
+    { region: 'BASILICATA', value: 26, color: '#d98b6a' },
+    { region: 'Altre Regioni', value: 38, color: '#c7bca5' }
+  ];
+
+  const width = 760, height = 460;
+  const radius = Math.min(width, height) / 2 - 80;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "760px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${width/2},${height/2})`);
+
+  const pie = d3.pie().sort(null).value(d => d.value);
+  const arc = d3.arc().innerRadius(0).outerRadius(radius);
+  const outerArc = d3.arc().innerRadius(radius * 1.1).outerRadius(radius * 1.1);
+  const arcs = pie(data);
+
+  const slices = svg.selectAll(".slice").data(arcs).join("path")
+    .attr("class", "slice")
+    .attr("fill", d => d.data.color)
+    .attr("stroke", "#FFFFFF")
+    .attr("stroke-width", 1.5)
+    .style("cursor", "pointer")
+    .attr("d", d3.arc().innerRadius(0).outerRadius(radius).startAngle(0).endAngle(0));
+
+  slices.on("mousemove", (event, d) => {
+    const [x, y] = d3.pointer(event, container);
+    tooltip.style("opacity", 1)
+      .style("left", (x + 14) + "px")
+      .style("top", (y - 20) + "px")
+      .html(`<strong>${d.data.region}</strong><span class="val">${numFmt(d.data.value)} progetti</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  const left = [], right = [];
+  arcs.forEach(d => {
+    const mid = d.startAngle + (d.endAngle - d.startAngle) / 2;
+    const isRight = mid < Math.PI;
+    const pos = outerArc.centroid(d);
+    (isRight ? right : left).push({ data: d, isRight, pos, targetY: pos[1] });
+  });
+
+  left.sort((a, b) => a.pos[1] - b.pos[1]);
+  for (let i = 1; i < left.length; i++) {
+    if (left[i].targetY - left[i-1].targetY < 20) left[i].targetY = left[i-1].targetY + 20;
+  }
+  const all = [...left, ...right];
+
+  const lines = svg.selectAll(".callout").data(all).join("polyline")
+    .attr("stroke", d => d.data.data.color)
+    .attr("stroke-width", 1.1)
+    .attr("fill", "none")
+    .attr("opacity", 0)
+    .attr("points", d => {
+      const a = arc.centroid(d.data), b = outerArc.centroid(d.data);
+      b[1] = d.targetY;
+      const c = [d.isRight ? radius * 1.2 : -radius * 1.2, d.targetY];
+      return [a, b, c];
+    });
+
+  const labels = svg.selectAll(".s-label").data(all).join("text")
+    .attr("transform", d => `translate(${d.isRight ? radius * 1.24 : -radius * 1.24},${d.targetY + 4})`)
+    .attr("text-anchor", d => d.isRight ? "start" : "end")
+    .style("font-size", "12px")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("fill", "#666666")
+    .attr("opacity", 0)
+    .text(d => d.data.data.region);
+
+  observeScroll(container, () => {
+    slices.transition().duration(900).ease(d3.easeCubicOut)
+      .attrTween("d", function(d) {
+        const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d);
+        return t => arc(i(t));
+      })
+      .end().then(() => {
+        lines.transition().duration(400).attr("opacity", 0.65);
+        labels.transition().duration(400).attr("opacity", 1);
+      });
+  });
+})();
+
+/* ============ 2. FUNDS DIVIDED BY REGION (PIE) ============ */
+(function() {
+  const container = document.getElementById('chart-funds-pie');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const data = [
+    { region: 'CAMPANIA', value: 747987782.56, color: '#3b5998' },
+    { region: 'PUGLIA', value: 682193009.76, color: '#4c7a50' },
+    { region: 'VENETO', value: 222661208.27, color: '#5b9064' },
+    { region: 'TOSCANA', value: 208195020.46, color: '#6bb955' },
+    { region: 'SICILIA', value: 139837677.41, color: '#7a96d1' },
+    { region: 'CALABRIA', value: 138045083.00, color: '#e09853' },
+    { region: 'SARDEGNA', value: 111471250.60, color: '#e5b36b' },
+    { region: 'LAZIO', value: 87049754.56, color: '#689f9e' },
+    { region: 'AMBITO NAZIONALE', value: 81918690.34, color: '#e06f53' },
+    { region: 'ABRUZZO', value: 73871826.33, color: '#d98b6a' },
+    { region: 'PIEMONTE', value: 63023068.41, color: '#8892a0' },
+    { region: 'Altre Regioni', value: 164759398.02, color: '#c7bca5' }
+  ];
+
+  const width = 760, height = 460;
+  const radius = Math.min(width, height) / 2 - 80;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "760px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${width/2},${height/2})`);
+
+  const pie = d3.pie().sort(null).value(d => d.value);
+  const arc = d3.arc().innerRadius(0).outerRadius(radius);
+  const outerArc = d3.arc().innerRadius(radius * 1.1).outerRadius(radius * 1.1);
+  const arcs = pie(data);
+
+  const slices = svg.selectAll(".slice").data(arcs).join("path")
+    .attr("class", "slice")
+    .attr("fill", d => d.data.color)
+    .attr("stroke", "#FFFFFF")
+    .attr("stroke-width", 1.5)
+    .style("cursor", "pointer")
+    .attr("d", d3.arc().innerRadius(0).outerRadius(radius).startAngle(0).endAngle(0));
+
+  slices.on("mousemove", (event, d) => {
+    const [x, y] = d3.pointer(event, container);
+    tooltip.style("opacity", 1)
+      .style("left", (x + 14) + "px")
+      .style("top", (y - 20) + "px")
+      .html(`<strong>${d.data.region}</strong><span class="val">${euroFmt(d.data.value)}</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  const left = [], right = [];
+  arcs.forEach(d => {
+    const mid = d.startAngle + (d.endAngle - d.startAngle) / 2;
+    const isRight = mid < Math.PI;
+    const pos = outerArc.centroid(d);
+    (isRight ? right : left).push({ data: d, isRight, pos, targetY: pos[1] });
+  });
+
+  left.sort((a, b) => a.pos[1] - b.pos[1]);
+  for (let i = 1; i < left.length; i++) {
+    if (left[i].targetY - left[i-1].targetY < 20) left[i].targetY = left[i-1].targetY + 20;
+  }
+  const all = [...left, ...right];
+
+  const lines = svg.selectAll(".callout").data(all).join("polyline")
+    .attr("stroke", d => d.data.data.color)
+    .attr("stroke-width", 1.1)
+    .attr("fill", "none")
+    .attr("opacity", 0)
+    .attr("points", d => {
+      const a = arc.centroid(d.data), b = outerArc.centroid(d.data);
+      b[1] = d.targetY;
+      const c = [d.isRight ? radius * 1.2 : -radius * 1.2, d.targetY];
+      return [a, b, c];
+    });
+
+  const labels = svg.selectAll(".s-label").data(all).join("text")
+    .attr("transform", d => `translate(${d.isRight ? radius * 1.24 : -radius * 1.24},${d.targetY + 4})`)
+    .attr("text-anchor", d => d.isRight ? "start" : "end")
+    .style("font-size", "12px")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("fill", "#666666")
+    .attr("opacity", 0)
+    .text(d => d.data.data.region);
+
+  observeScroll(container, () => {
+    slices.transition().duration(900).ease(d3.easeCubicOut)
+      .attrTween("d", function(d) {
+        const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d);
+        return t => arc(i(t));
+      })
+      .end().then(() => {
+        lines.transition().duration(400).attr("opacity", 0.65);
+        labels.transition().duration(400).attr("opacity", 1);
+      });
+  });
+})();
+
+/* ============ 3. SIN SURFACE EXTENSION (DONUT) ============ */
+(function() {
+  const container = document.getElementById('chart-surface-donut');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const data = [
+    { region: 'SARDEGNA', value: 183611.03, color: '#e09853' },
+    { region: 'SICILIA', value: 19736.81, color: '#7a96d1' },
+    { region: 'PUGLIA', value: 13761.08, color: '#4c7a50' },
+    { region: 'TOSCANA', value: 7165.00, color: '#e06f53' },
+    { region: 'CAMPANIA', value: 6009.30, color: '#3b5998' },
+    { region: 'Other Regions', value: 14946.80, color: '#c7bca5' }
+  ];
+
+  const width = 760, height = 460;
+  const outerRadius = Math.min(width, height) / 2 - 80;
+  const innerRadius = outerRadius * 0.58;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "760px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${width/2},${height/2})`);
+
+  const pie = d3.pie().sort(null).value(d => d.value);
+  const arc = d3.arc().innerRadius(innerRadius).outerRadius(outerRadius);
+  const outerArc = d3.arc().innerRadius(outerRadius * 1.1).outerRadius(outerRadius * 1.1);
+  const arcs = pie(data);
+
+  const slices = svg.selectAll(".slice").data(arcs).join("path")
+    .attr("class", "slice")
+    .attr("fill", d => d.data.color)
+    .attr("stroke", "#FFFFFF")
+    .attr("stroke-width", 2)
+    .style("cursor", "pointer")
+    .attr("d", d3.arc().innerRadius(innerRadius).outerRadius(outerRadius).startAngle(0).endAngle(0));
+
+  slices.on("mousemove", (event, d) => {
+    const [x, y] = d3.pointer(event, container);
+    tooltip.style("opacity", 1)
+      .style("left", (x + 14) + "px")
+      .style("top", (y - 20) + "px")
+      .html(`<strong>${d.data.region}</strong><span class="val">${numFmt(Math.round(d.data.value))} ha</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  const center = svg.append("g");
+  center.append("text")
+    .attr("y", -2)
+    .attr("text-anchor", "middle")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "24px")
+    .style("font-weight", "700")
+    .style("fill", "#000000")
+    .text("245,230 ha");
+
+  center.append("text")
+    .attr("y", 22)
+    .attr("text-anchor", "middle")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "11px")
+    .style("font-weight", "600")
+    .style("letter-spacing", "0.08em")
+    .style("fill", "#888888")
+    .text("TOTAL EXTENSION");
+
+  const left = [], right = [];
+  arcs.forEach(d => {
+    const mid = d.startAngle + (d.endAngle - d.startAngle) / 2;
+    const isRight = mid < Math.PI;
+    const pos = outerArc.centroid(d);
+    (isRight ? right : left).push({ data: d, isRight, pos, targetY: pos[1] });
+  });
+
+  left.sort((a, b) => a.pos[1] - b.pos[1]);
+  for (let i = 1; i < left.length; i++) {
+    if (left[i].targetY - left[i-1].targetY < 22) left[i].targetY = left[i-1].targetY + 22;
+  }
+  const all = [...left, ...right];
+
+  const lines = svg.selectAll(".callout").data(all).join("polyline")
+    .attr("stroke", d => d.data.data.color)
+    .attr("stroke-width", 1.1)
+    .attr("fill", "none")
+    .attr("opacity", 0)
+    .attr("points", d => {
+      const a = arc.centroid(d.data), b = outerArc.centroid(d.data);
+      b[1] = d.targetY;
+      const c = [d.isRight ? outerRadius * 1.2 : -outerRadius * 1.2, d.targetY];
+      return [a, b, c];
+    });
+
+  const labels = svg.selectAll(".s-label").data(all).join("text")
+    .attr("transform", d => `translate(${d.isRight ? outerRadius * 1.24 : -outerRadius * 1.24},${d.targetY + 4})`)
+    .attr("text-anchor", d => d.isRight ? "start" : "end")
+    .style("font-size", "12px")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("fill", "#666666")
+    .attr("opacity", 0)
+    .text(d => d.data.data.region);
+
+  observeScroll(container, () => {
+    slices.transition().duration(900).ease(d3.easeCubicOut)
+      .attrTween("d", function(d) {
+        const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d);
+        return t => arc(i(t));
+      })
+      .end().then(() => {
+        lines.transition().duration(400).attr("opacity", 0.65);
+        labels.transition().duration(400).attr("opacity", 1);
+      });
+  });
+})();
+
+/* ============ 4. TOTAL PROJECTS BY SIN LOCATION STATUS (BARS) ============ */
+(function() {
+  const container = document.getElementById('chart-status-bars');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const data = [
+    { label: 'INSIDE_SIN', value: 122, color: 'var(--inside-color)' },
+    { label: 'OUTSIDE_SIN', value: 1136, color: 'var(--outside-color)' }
+  ];
+
+  const margin = { top: 20, right: 30, bottom: 40, left: 70 };
+  const width = 580 - margin.left - margin.right;
+  const height = 300 - margin.top - margin.bottom;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "580px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x = d3.scaleBand().domain(data.map(d => d.label)).range([0, width]).padding(0.45);
+  const y = d3.scaleLinear().domain([0, 1300]).range([height, 0]);
+
+  svg.append("g")
+    .attr("color", "#E5E5E5")
+    .call(d3.axisLeft(y).ticks(5).tickSize(-width).tickFormat(""));
+
+  svg.append("g")
+    .attr("transform", `translate(0,${height})`)
+    .call(d3.axisBottom(x).tickSize(0).tickPadding(12))
+    .selectAll("text")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "13px")
+    .style("font-weight", "600");
+
+  svg.append("g")
+    .call(d3.axisLeft(y).ticks(5))
+    .selectAll("text")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "12px");
+
+  const bars = svg.selectAll(".bar").data(data).join("rect")
+    .attr("class", "bar")
+    .attr("x", d => x(d.label))
+    .attr("width", x.bandwidth())
+    .attr("y", height)
+    .attr("height", 0)
+    .attr("fill", (d, i) => i === 0 ? '#3b5998' : '#6bb955')
+    .attr("rx", 4)
+    .style("cursor", "pointer");
+
+  bars.on("mousemove", (event, d) => {
+    const [px, py] = d3.pointer(event, container);
+    tooltip.style("opacity", 1)
+      .style("left", (px + 14) + "px")
+      .style("top", (py - 20) + "px")
+      .html(`<strong>${d.label}</strong><span class="val">${numFmt(d.value)} progetti</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  observeScroll(container, () => {
+    bars.transition().duration(850).ease(d3.easeCubicOut)
+      .attr("y", d => y(d.value))
+      .attr("height", d => height - y(d.value));
+  });
+})();
+
+/* ============ 5. INSIDE_SIN PROJECTS BY REGION (DONUT 122) ============ */
+(function() {
+  const container = document.getElementById('chart-inside-donut');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const data = [
+    { region: 'PUGLIA', value: 28, color: '#4c7a50' },
+    { region: 'CAMPANIA', value: 22, color: '#3b5998' },
+    { region: 'LAZIO', value: 21, color: '#7a96d1' },
+    { region: 'VENETO', value: 14, color: '#e5b36b' },
+    { region: 'TOSCANA', value: 9, color: '#e06f53' },
+    { region: 'SICILIA', value: 8, color: '#689f9e' },
+    { region: 'SARDEGNA', value: 6, color: '#e09853' },
+    { region: 'BASILICATA', value: 5, color: '#d98b6a' },
+    { region: 'Other Regions', value: 9, color: '#c7bca5' }
+  ];
+
+  const width = 760, height = 460;
+  const outerRadius = Math.min(width, height) / 2 - 80;
+  const innerRadius = outerRadius * 0.58;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "760px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${width/2},${height/2})`);
+
+  const pie = d3.pie().sort(null).value(d => d.value);
+  const arc = d3.arc().innerRadius(innerRadius).outerRadius(outerRadius);
+  const outerArc = d3.arc().innerRadius(outerRadius * 1.1).outerRadius(outerRadius * 1.1);
+  const arcs = pie(data);
+
+  const slices = svg.selectAll(".slice").data(arcs).join("path")
+    .attr("class", "slice")
+    .attr("fill", d => d.data.color)
+    .attr("stroke", "#FFFFFF")
+    .attr("stroke-width", 2)
+    .style("cursor", "pointer")
+    .attr("d", d3.arc().innerRadius(innerRadius).outerRadius(outerRadius).startAngle(0).endAngle(0));
+
+  slices.on("mousemove", (event, d) => {
+    const [x, y] = d3.pointer(event, container);
+    tooltip.style("opacity", 1)
+      .style("left", (x + 14) + "px")
+      .style("top", (y - 20) + "px")
+      .html(`<strong>${d.data.region}</strong><span class="val">${numFmt(d.data.value)} progetti</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  const center = svg.append("g");
+  center.append("text")
+    .attr("y", -2)
+    .attr("text-anchor", "middle")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "28px")
+    .style("font-weight", "700")
+    .style("fill", "#000000")
+    .text("122");
+
+  center.append("text")
+    .attr("y", 22)
+    .attr("text-anchor", "middle")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "11px")
+    .style("font-weight", "600")
+    .style("letter-spacing", "0.08em")
+    .style("fill", "#888888")
+    .text("PROGETTI INSIDE SIN");
+
+  const left = [], right = [];
+  arcs.forEach(d => {
+    const mid = d.startAngle + (d.endAngle - d.startAngle) / 2;
+    const isRight = mid < Math.PI;
+    const pos = outerArc.centroid(d);
+    (isRight ? right : left).push({ data: d, isRight, pos, targetY: pos[1] });
+  });
+
+  left.sort((a, b) => a.pos[1] - b.pos[1]);
+  for (let i = 1; i < left.length; i++) {
+    if (left[i].targetY - left[i-1].targetY < 22) left[i].targetY = left[i-1].targetY + 22;
+  }
+  const all = [...left, ...right];
+
+  const lines = svg.selectAll(".callout").data(all).join("polyline")
+    .attr("stroke", d => d.data.data.color)
+    .attr("stroke-width", 1.1)
+    .attr("fill", "none")
+    .attr("opacity", 0)
+    .attr("points", d => {
+      const a = arc.centroid(d.data), b = outerArc.centroid(d.data);
+      b[1] = d.targetY;
+      const c = [d.isRight ? outerRadius * 1.2 : -outerRadius * 1.2, d.targetY];
+      return [a, b, c];
+    });
+
+  const labels = svg.selectAll(".s-label").data(all).join("text")
+    .attr("transform", d => `translate(${d.isRight ? outerRadius * 1.24 : -outerRadius * 1.24},${d.targetY + 4})`)
+    .attr("text-anchor", d => d.isRight ? "start" : "end")
+    .style("font-size", "12px")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("fill", "#666666")
+    .attr("opacity", 0)
+    .text(d => d.data.data.region);
+
+  observeScroll(container, () => {
+    slices.transition().duration(900).ease(d3.easeCubicOut)
+      .attrTween("d", function(d) {
+        const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d);
+        return t => arc(i(t));
+      })
+      .end().then(() => {
+        lines.transition().duration(400).attr("opacity", 0.65);
+        labels.transition().duration(400).attr("opacity", 1);
+      });
+  });
+})();
+
+/* ============ 6. MONEY GIVEN AND SPENT BY SIN STATUS (GROUPED BARS) ============ */
+(function() {
+  const container = document.getElementById('chart-money-grouped');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const categories = [
+    { category: "Total public funds", inside: 1548753886.90, outside: 1555452148.61 },
+    { category: "Actual expenses", inside: 353637148.91, outside: 879831472.13 }
+  ];
+
+  const margin = { top: 20, right: 30, bottom: 40, left: 80 };
+  const width = 640 - margin.left - margin.right;
+  const height = 340 - margin.top - margin.bottom;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "640px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const x0 = d3.scaleBand().domain(categories.map(d => d.category)).range([0, width]).padding(0.35);
+  const x1 = d3.scaleBand().domain(['inside', 'outside']).range([0, x0.bandwidth()]).padding(0.08);
+  const y = d3.scaleLinear().domain([0, 1800000000]).range([height, 0]);
+
+  svg.append("g")
+    .attr("color", "#E5E5E5")
+    .call(d3.axisLeft(y).ticks(5).tickSize(-width).tickFormat(""));
+
+  svg.append("g")
+    .attr("transform", `translate(0,${height})`)
+    .call(d3.axisBottom(x0).tickSize(0).tickPadding(12))
+    .selectAll("text")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "13px")
+    .style("font-weight", "600");
+
+  svg.append("g")
+    .call(d3.axisLeft(y).ticks(5).tickFormat(d => d3.format(".2s")(d)))
+    .selectAll("text")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "12px");
+
+  const catGroups = svg.selectAll(".cat-group").data(categories).join("g")
+    .attr("transform", d => `translate(${x0(d.category)},0)`);
+
+  const barData = d => [
+    { key: 'INSIDE_SIN', type: 'inside', value: d.inside, color: '#3b5998' },
+    { key: 'OUTSIDE_SIN', type: 'outside', value: d.outside, color: '#6bb955' }
+  ];
+
+  const bars = catGroups.selectAll(".bar").data(barData).join("rect")
+    .attr("class", "bar")
+    .attr("x", d => x1(d.type))
+    .attr("width", x1.bandwidth())
+    .attr("y", height)
+    .attr("height", 0)
+    .attr("fill", d => d.color)
+    .attr("rx", 3)
+    .style("cursor", "pointer");
+
+  bars.on("mousemove", (event, d) => {
+    const [px, py] = d3.pointer(event, container);
+    tooltip.style("opacity", 1)
+      .style("left", (px + 14) + "px")
+      .style("top", (py - 20) + "px")
+      .html(`<strong>${d.key}</strong><span class="val">${euroFmt(d.value)}</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  observeScroll(container, () => {
+    bars.transition().duration(850).ease(d3.easeCubicOut)
+      .attr("y", d => y(d.value))
+      .attr("height", d => height - y(d.value));
+  });
+})();
+
+/* ============ 7. AVERAGE SPENDING PROGRESS (HORIZONTAL BARS) ============ */
+(function() {
+  const container = document.getElementById('chart-spending-hbars');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const data = [
+    { region: 'PIEMONTE', inside: 100.00, outside: 97.21 },
+    { region: 'EMILIA-ROMAGNA', inside: 98.68, outside: 97.21 },
+    { region: 'BASILICATA', inside: 96.72, outside: 91.14 },
+    { region: 'SICILIA', inside: 86.18, outside: 60.27 },
+    { region: 'FRIULI-VENEZIA GIULIA', inside: 81.47, outside: 100.00 },
+    { region: 'SARDEGNA', inside: 81.28, outside: 81.35 },
+    { region: 'LAZIO', inside: 65.77, outside: 86.37 },
+    { region: 'CALABRIA', inside: 63.70, outside: 77.78 },
+    { region: 'PUGLIA', inside: 61.94, outside: 68.36 },
+    { region: 'VENETO', inside: 50.21, outside: 88.26 },
+    { region: 'UMBRIA', inside: 42.99, outside: 95.41 },
+    { region: 'TOSCANA', inside: 37.47, outside: 82.97 },
+    { region: 'CAMPANIA', inside: 36.76, outside: 72.91 },
+    { region: 'ABRUZZO', inside: 0.00, outside: 76.25 }
+  ];
+
+  const margin = { top: 15, right: 35, bottom: 35, left: 180 };
+  const width = 760 - margin.left - margin.right;
+  const height = 540 - margin.top - margin.bottom;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width + margin.left + margin.right} ${height + margin.top + margin.bottom}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "760px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+  const y0 = d3.scaleBand().domain(data.map(d => d.region)).range([0, height]).padding(0.28);
+  const y1 = d3.scaleBand().domain(['inside', 'outside']).range([0, y0.bandwidth()]).padding(0.12);
+  const x = d3.scaleLinear().domain([0, 100]).range([0, width]);
+
+  svg.append("g")
+    .attr("color", "#E5E5E5")
+    .call(d3.axisBottom(x).ticks(5).tickSize(height).tickFormat(""));
+
+  svg.append("g")
+    .attr("transform", `translate(0,${height})`)
+    .call(d3.axisBottom(x).ticks(5).tickFormat(d => d + '%'))
+    .selectAll("text")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "12px");
+
+  svg.append("g")
+    .call(d3.axisLeft(y0).tickSize(0).tickPadding(12))
+    .selectAll("text")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("font-size", "12px")
+    .style("font-weight", "500");
+
+  const regGroups = svg.selectAll(".rgroup").data(data).join("g")
+    .attr("transform", d => `translate(0,${y0(d.region)})`);
+
+  const barData = d => [
+    { region: d.region, type: 'inside', value: d.inside, color: '#3b5998' },
+    { region: d.region, type: 'outside', value: d.outside, color: '#6bb955' }
+  ];
+
+  const bars = regGroups.selectAll(".bar").data(barData).join("rect")
+    .attr("class", "bar")
+    .attr("y", d => y1(d.type))
+    .attr("x", 0)
+    .attr("height", y1.bandwidth())
+    .attr("width", 0)
+    .attr("rx", 2)
+    .attr("fill", d => d.color)
+    .style("cursor", "pointer");
+
+  bars.on("mousemove", (event, d) => {
+    const [px, py] = d3.pointer(event, container);
+    tooltip.style("opacity", 1)
+      .style("left", (px + 14) + "px")
+      .style("top", (py - 20) + "px")
+      .html(`<strong>${d.region} (${d.type === 'inside' ? 'INSIDE_SIN' : 'OUTSIDE_SIN'})</strong><span class="val">${d.value.toFixed(1)}%</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  observeScroll(container, () => {
+    bars.transition().duration(900).ease(d3.easeCubicOut)
+      .attr("width", d => x(d.value));
+  });
+})();
+
+/* ============ NAV DROPDOWN LOGIC ============ */
+(function () {
+  const dropdown = document.querySelector('.nav-doc-dropdown');
+  if (!dropdown) return;
+  const trigger = dropdown.querySelector('.nav-doc-trigger');
+  const panel = dropdown.querySelector('.nav-doc-panel');
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle('open');
+  });
+
+  panel.querySelectorAll('button[data-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.querySelector(btn.getAttribute('data-target'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      dropdown.classList.remove('open');
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!dropdown.contains(e.target)) {
+      dropdown.classList.remove('open');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dropdown.classList.remove('open');
+  });
+})();
+</script>
+
+</body>
+</html>
