@@ -1,0 +1,59 @@
+@prefix cc: <http://creativecommons.org/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcatapit: <http://dati.gov.it/onto/dcatapit#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sin: <https://github.com/chiarapicardii/sinEconomy/#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sin:catalog a dcatapit:Catalog,
+        dcat:Catalog ;
+    dct:description "Open Data Catalog on public investments and decontamination policies for National Interest Sites (SIN) in Italy."@en ;
+    dct:modified "2026-09-15"^^xsd:date ;
+    dct:publisher <https://github.com/chiarapicardii/sinEconomy/#agent/author> ;
+    dct:title "Catalog merged SIN and OpenCoesione"@en ;
+    dcat:dataset <https://github.com/chiarapicardii/sinEconomy/#dataset/SINEconomy_merged> .
+
+<https://github.com/chiarapicardii/sinEconomy/#dataset/SINEconomy_merged> a dcatapit:Dataset,
+        dcat:Dataset,
+        prov:Entity ;
+    dct:description "Merged dataset on public expenses for decontamination policies in the areas of most national interest." ;
+    dct:identifier "SINEconomy_merged" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:publisher <https://github.com/chiarapicardii/sinEconomy/#agent/author> ;
+    dct:rightsHolder <https://github.com/chiarapicardii/sinEconomy/#agent/author> ;
+    dct:title "Dataset decontamination and expenses" ;
+    dcat:distribution <https://github.com/chiarapicardii/sinEconomy/#distribution/SINEconomy_data_ttl>,
+        <https://github.com/chiarapicardii/sinEconomy/#distribution/SINEconomy_merged_csv> ;
+    dcat:theme <http://publications.europa.eu/resource/authority/data-theme/ENVI> ;
+    prov:wasDerivedFrom <https://bonifichesiticontaminati.mite.gov.it/sin/anagrafica-denominazione-caratteristiche/>,
+        <https://opencoesione.gov.it/it/opendata/dataset/focus_bonifiche_1/> .
+
+<https://github.com/chiarapicardii/sinEconomy/#distribution/SINEconomy_data_ttl> a dcatapit:Distribution,
+        dcat:Distribution ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/RDF_TURTLE> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:title "Distribution Linked Open Data Turtle SINEconomy"@en ;
+    dcat:accessURL <https://github.com/chiarapicardii/sinEconomy/blob/main/SINEconomy_data.ttl> .
+
+<https://github.com/chiarapicardii/sinEconomy/#distribution/SINEconomy_merged_csv> a dcatapit:Distribution,
+        dcat:Distribution ;
+    dct:format <http://publications.europa.eu/resource/authority/file-type/CSV> ;
+    dct:title "Distribution CSV SINEconomy_merged" ;
+    dcat:accessURL <https://github.com/chiarapicardii/sinEconomy/datasets/SINEconomy_merged.csv> .
+
+<https://creativecommons.org/licenses/by/4.0/> a cc:License ;
+    rdfs:label "Creative Commons CC-BY 4.0"@en ;
+    cc:legalcode <http://creativecommons.org/licenses/by/4.0/> ;
+    cc:permits cc:DerivativeWorks,
+        cc:Distribution,
+        cc:Reproduction ;
+    cc:requires cc:Attribution .
+
+<https://github.com/chiarapicardii/sinEconomy/#agent/author> a dcatapit:Agent,
+        foaf:Agent ;
+    dct:identifier "unibo:student:chiara.picardi2@studio.unibo.it" ;
+    foaf:name "Chiara Picardi" .
+
