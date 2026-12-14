@@ -1412,7 +1412,7 @@
         <li>The original set contained only regions but, to guarantee a higher level of granularity, the corresponding municipality were added.</li>
       </ul>
       <ol class="pipeline">
-        <li><strong>Data exploration.</strong> To serve context in the final result narration the information about extension were computed and grouped by region to monitor the sites' national distribution.</li>
+        <li><strong>Data exploration.</strong> To serve context in the final result narration, the information about extension were computed and grouped by region to monitor the sites' national distribution.</li>
         <li><strong>Column filter.</strong> To eliminate the information about extension and its legislation.</li>
         <li><strong>String manipulation.</strong> To extract the year the area became of national interest from the corresponding law (<code>toInt(regexReplace($Riferimento normativo di individuazione$, ".*\\/(\\d{4}).*", "$1")</code>)</li>
       </ol>
