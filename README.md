@@ -23,7 +23,7 @@ The study integrates administrative records from **OpenCoesione** (public fundin
 │   ├── SIN_moneyGiven_and_Spent.csv      # Allocated funds vs actual expenses by SIN status
 │   ├── economy_by_region.csv             # Total public funds & projects by region
 │   ├── openCoesione_cleaned.csv          # Cleaned & normalized OpenCoesione dataset
-│   ├── sin_comuni_added.csv              # MASE SIN registry enriched with municipalities
+│   ├── sin_Cleaned.csv                   # MASE SIN registry cleaned and enriched with municipalities
 │   └── sin_status_summary.csv            # Macro-category summary (INSIDE_SIN vs OUTSIDE_SIN)
 ├── serialization/
 │   ├── DATASET_RDFConversion.py          # Python RDF dataset serialization script
