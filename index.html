@@ -1179,9 +1179,9 @@
             <li><strong>Completeness:</strong>
               <ul>
                 <li>It includes an explicit header row describing data attributes;</li>
-                <li>The header row has a dedicated <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/source/metadati_bonifiche.xls"> metadata reference file </a> detailing their meaning, the data types, and the value keys;</li>
+                <li>The header row has a dedicated metadata reference file detailing their meaning, the data types, and the value keys;</li>
                 <li>The last updates are recorded in a dedicated column in the set;</li>
-                <li>The purpose of the publication is stated in the set website.</li>
+                <li>The purpose of the publication are stated in the set website.</li>
               </ul>
             </li>
             <li><strong>Cleanliness:</strong>
@@ -1412,11 +1412,11 @@
         <li>The original set contained only regions but, to guarantee a higher level of granularity, the corresponding municipality were added.</li>
       </ul>
       <ol class="pipeline">
-        <li><strong>Data exploration.</strong> To serve context in the final result narration, the information about extension were computed and grouped by region to monitor the sites' national distribution.</li>
+        <li><strong>Data exploration.</strong> To serve context in the final result narration the information about extension were computed and grouped by region to monitor the sites' national distribution.</li>
         <li><strong>Column filter.</strong> To eliminate the information about extension and its legislation.</li>
         <li><strong>String manipulation.</strong> To extract the year the area became of national interest from the corresponding law (<code>toInt(regexReplace($Riferimento normativo di individuazione$, ".*\\/(\\d{4}).*", "$1")</code>)</li>
       </ol>
-      <p><em>The dataset is available <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/sin_cleaned.csv">here.</a></em></p>
+      <p><em>The dataset is available <a href="https://github.com/chiarapicardii/sinEconomy/blob/main/datasets/sin_comuni_added.csv">here.</a></em></p>
 
       <h4>Merging pipeline - geographical and temporal joining</h4>
       <p>The merge is based on the sites denomination and is temporarily.</p>
@@ -1578,7 +1578,7 @@ TRUE => FALSE</code></pre>
         </div>
         <div class="chart-svg-wrap" id="chart-projects-pie"></div>
         <div class="chart-caption">
-          This preliminary overview shows a heavy concentration of environmental remediation projects in Southern Italy, specifically Campania and Puglia hold the highest number of projects and followed by Calabria, Sicilia and Lazio.
+          This preliminary overview shows a heavy concentration of environmental remediation projects in Southern Italy, specifically Campania and Puglia hold the highest number of projects and followed by Calabria, Sicilia and Lazio. However, a larger number of projects does not correspond proportionately to a larger amount of funds. For instance, Lazio and Calabria received comparable funding to most other regions despite requiring a significantly higher number of individual projects.
         </div>
       </div>
 
@@ -1590,7 +1590,7 @@ TRUE => FALSE</code></pre>
         </div>
         <div class="chart-svg-wrap" id="chart-funds-pie"></div>
         <div class="chart-caption">
-          This second chart, while mostly mirroring the previous one, starts to show that the number of projects is not directly correlated to funds allocated. Puglia and Campania remain the biggest regions and Veneto and Toscana (not Calabria and Sicila as one could expect). A larger number of projects does not correspond proportionately to a larger amount of funds. For instance, Lazio and Calabria received comparable funding to most other regions despite requiring a significantly higher number of individual projects.
+          This second chart, while mostly mirroring the previous one, starts to show that the number of projects is not directly correlated to funds allocated. Puglia and Campania remain the biggest regions and Veneto and Toscana (not Calabria and Sicila as one could expect). 
         </div>
       </div>
 
@@ -1641,7 +1641,9 @@ TRUE => FALSE</code></pre>
           </div>
         </div>
 
-        <!-- CHART 5: INSIDE_SIN Projects per Region (Donut) -->
+
+
+      <!-- CHART 5: INSIDE_SIN Projects per Region (Donut) -->
         <div class="chart-block" id="viz-container-4">
           <div class="chart-header">
             <div class="chart-title"><code>INSIDE_SIN</code> projects divided by region</div>
@@ -1650,25 +1652,33 @@ TRUE => FALSE</code></pre>
           <div class="chart-caption">
             Furthermore, correlating project counts to the SIN surface reveals a paradox: the distribution does not mirror the site extension chart. While Sardegna is without doubt the largest contaminated surface in Italy, project allocations are concentrated in Puglia and Lazio, mirroring more the general project distribution chart. This suggest that physical extension is not one of the main criteria followed when considering priority in environmental remediation policies.
           </div>
-        </div>
+      </div>
+
+      <!-- CHART: Allocated funds SIN vs non-SIN -->
+        <p><strong>The allocation paradox.</strong> Focusing solely on the project number does not depict a full picture of resource distribution, requiring also an exploration of financial data, which reveals an <strong>allocation paradox.</strong>. The capital dedicated to SIN projects (111) is comparable to that of the remaining 1133 non-SIN ones, accounting for approximately 1.17 and 1.47 Billion respectively, in total allocated funds. This shows the disproportion between the two categories was only apparent, national priority project are not neglected in budget allocations, on the contrary, they receive significantly larger average budget.</p>
+        <div class="chart-block" id="viz-container-allocation-share">
+            <div class="chart-header">
+              <div class="chart-title">Allocated funds: SIN vs non-SIN projects</div>
+              <div class="chart-subtitle">Share of total allocated public funds, 1999–2025: INSIDE_SIN (111 projects) vs OUTSIDE_SIN (1133 projects)</div>
+            </div>
+            <div class="legend-box">
+              <span class="legend-item"><span class="legend-badge" style="background:var(--inside-color)"></span>INSIDE_SIN</span>
+              <span class="legend-item"><span class="legend-badge" style="background:var(--outside-color)"></span>OUTSIDE_SIN</span>
+            </div>
+            <div class="chart-svg-wrap" id="chart-allocation-share"></div>
+            <div class="chart-caption">
+              Once the totals are compared directly, the two categories split the allocated funds almost evenly. SIN projects account for about 1.17 billion euros and non-SIN projects for about 1.47 billion, so the gap in project count does not carry over to the money.
+            </div>
+          </div>
+
       </div>
 
       <!-- RQ2 DISCUSSION -->
       <div id="rq2-section">
         <h3><em>The second RQ</em>: How is the money handled? Are the projects executed?</h3>
-        <p>
-          Focusing solely on the project number does not depict a full picture of resource distribution, requiring also an exploration of financial data: including both allocated funds and the spending percentage.
-        </p>
-        <p>Here two critical findings emerge:</p>
-
-        <ol>
-          <li>
-            <strong>The allocation paradox.</strong> When analyzing actual funding amounts, the capital dedicated to SIN projects (111) is comparable to that of the remaining 1133 non-SIN ones, accounting for approximately 1.17 and 1.47 Billion respectively, in total allocated funds. This shows the disproportion between the two categories was only apparent, national priority project are not neglected in budget allocations, on the contrary, they receive significantly larger average budget.
-          </li>
-          <li>
+          <p>
             <strong>Low spending execution.</strong> Observing the spending percentage, reveals a more interesting pattern. Based on the last updates of the dataset, tracking actual expenses provides a solid anchor to monitor the progression of the work. Here it becomes evident that most of the allocated money for SIN projects is not being spent, indicating these projects remain trapped in execution loop and are administratively stalled.
-          </li>
-        </ol>
+          </p> 
 
         <!-- CHART 6: Money Given and Spent by SIN Status -->
         <div class="chart-block" id="viz-container-money">
@@ -2530,5 +2540,83 @@ function observeScroll(el, callback) {
 })();
 </script>
 
+<script>
+/* ============ ALLOCATED FUNDS SHARE: SIN vs NON-SIN (PIE) ============ */
+(function() {
+  const container = document.getElementById('chart-allocation-share');
+  if (!container) return;
+  const tooltip = createTooltip(container);
+
+  const data = [
+    { label: 'INSIDE_SIN', value: 1165561621.11, projects: 111, color: getComputedStyle(document.documentElement).getPropertyValue('--inside-color').trim() || '#3b5998' },
+    { label: 'OUTSIDE_SIN', value: 1473533458.27, projects: 1133, color: getComputedStyle(document.documentElement).getPropertyValue('--outside-color').trim() || '#6bb955' }
+  ];
+  const total = d3.sum(data, d => d.value);
+
+  const width = 760, height = 460;
+  const radius = Math.min(width, height) / 2 - 80;
+
+  const svg = d3.select(container).append("svg")
+    .attr("viewBox", `0 0 ${width} ${height}`)
+    .attr("preserveAspectRatio", "xMidYMid meet")
+    .style("width", "100%")
+    .style("max-width", "760px")
+    .style("height", "auto")
+    .append("g")
+    .attr("transform", `translate(${width/2},${height/2})`);
+
+  const pie = d3.pie().sort(null).value(d => d.value);
+  const arc = d3.arc().innerRadius(0).outerRadius(radius);
+  const outerArc = d3.arc().innerRadius(radius * 1.1).outerRadius(radius * 1.1);
+  const arcs = pie(data);
+
+  const slices = svg.selectAll(".slice").data(arcs).join("path")
+    .attr("class", "slice")
+    .attr("fill", d => d.data.color)
+    .attr("stroke", "#FFFFFF")
+    .attr("stroke-width", 1.5)
+    .style("cursor", "pointer")
+    .attr("d", d3.arc().innerRadius(0).outerRadius(radius).startAngle(0).endAngle(0));
+
+  slices.on("mousemove", (event, d) => {
+    const [x, y] = d3.pointer(event, container);
+    const pct = (d.data.value / total * 100).toFixed(1);
+    tooltip.style("opacity", 1)
+      .style("left", (x + 14) + "px")
+      .style("top", (y - 20) + "px")
+      .html(`<strong>${d.data.label}</strong><span class="val">${euroFmt(d.data.value)} (${pct}%)</span><span>${numFmt(d.data.projects)} projects</span>`);
+  }).on("mouseleave", () => tooltip.style("opacity", 0));
+
+  const labels = svg.selectAll(".s-label").data(arcs).join("text")
+    .attr("transform", d => {
+      const p = outerArc.centroid(d);
+      const isRight = (d.startAngle + d.endAngle) / 2 < Math.PI;
+      return `translate(${isRight ? radius * 1.24 : -radius * 1.24},${p[1] + 4})`;
+    })
+    .attr("text-anchor", d => (d.startAngle + d.endAngle) / 2 < Math.PI ? "start" : "end")
+    .style("font-size", "13px")
+    .style("font-family", "Space Grotesk, sans-serif")
+    .style("fill", "#666666")
+    .attr("opacity", 0);
+
+  labels.each(function(d) {
+    const el = d3.select(this);
+    const pct = (d.data.value / total * 100).toFixed(1);
+    el.append("tspan").attr("x", 0).style("font-weight", 700).style("fill", d.data.color).text(d.data.label);
+    el.append("tspan").attr("x", 0).attr("dy", "1.3em").text(`${pct}% · ${euroFmt(d.data.value)}`);
+  });
+
+  observeScroll(container, () => {
+    slices.transition().duration(900).ease(d3.easeCubicOut)
+      .attrTween("d", function(d) {
+        const i = d3.interpolate({ startAngle: 0, endAngle: 0 }, d);
+        return t => arc(i(t));
+      })
+      .end().then(() => {
+        labels.transition().duration(400).attr("opacity", 1);
+      });
+  });
+})();
+</script>
 </body>
 </html>
